@@ -13,7 +13,7 @@ job-runner-image-base:
     ARG TAG="latest"
     ARG REVISION=$EARTHLY_GIT_HASH
     # renovate: datasource=docker depName=alpine
-    ARG ALPINE_VERSION="3.24.4"
+    ARG ALPINE_VERSION="3.25.0"
     # renovate: datasource=github-releases depName=kubernetes/kubernetes
     ARG KUBECTL_VERSION="v1.37.2"
     # renovate: datasource=github-releases depName=homeport/dyff extractVersion=^v(?<version>.+)$
