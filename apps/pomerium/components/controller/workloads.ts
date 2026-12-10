@@ -26,7 +26,7 @@ import { POMERIUM_LABELS, POMERIUM_PROXY_SERVICE_NAME } from "../../constants.js
 import { nameBootstrapJob } from "./bootstrap-job-name.js";
 import { metadata } from "./metadata.js";
 
-const POMERIUM_IMAGE = oci`pomerium/ingress-controller:v0.34.2`;
+const POMERIUM_IMAGE = oci`pomerium/ingress-controller:v0.34.3`;
 const TMP_VOLUME_NAME = "tmp";
 
 export function createWorkloads(
