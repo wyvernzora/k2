@@ -53,7 +53,7 @@ function prometheusValues(grafanaHost: string) {
 
 function nodeExporterValues() {
   return {
-    extraArgs: nodeExporterExtraArgs(),
+    extraArgs: ["--collector.textfile.directory=/var/lib/prometheus/node-exporter"],
     extraHostVolumeMounts: [nodeExporterTextfileMount()],
     prometheus: { monitor: { relabelings: nodeExporterRelabelings() } },
   };
@@ -75,7 +75,7 @@ function nodeExporterTextfileMount() {
 // the same k2_node_* metrics. Relabel at the scrape so `instance` is the node
 // name everywhere and queries can stay `by (instance)`.
 //
-// Same Helm caveat as extraArgs above: lists are replaced, not merged, so
+// Helm lists are replaced, not merged, so
 // anything the chart ships here has to be repeated. It currently ships none —
 // no target carries kubernetes_node today.
 function nodeExporterRelabelings() {
@@ -85,17 +85,6 @@ function nodeExporterRelabelings() {
       sourceLabels: ["__meta_kubernetes_pod_node_name"],
       targetLabel: "instance",
     },
-  ];
-}
-
-// Helm replaces lists instead of merging them, so the chart's own filesystem
-// excludes have to be repeated here or every kubelet/containerd/overlay mount
-// gets node_filesystem_* series (and NodeFilesystem* alerts) on all 7 nodes.
-function nodeExporterExtraArgs() {
-  return [
-    "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
-    "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$",
-    "--collector.textfile.directory=/var/lib/prometheus/node-exporter",
   ];
 }
 
@@ -121,13 +110,22 @@ function grafanaValues(grafanaHost: string) {
         cache_ttl: "60m",
       },
     },
-    sidecar: { dashboards: grafanaDashboardSidecarValues() },
+    sidecar: grafanaSidecarValues(),
     ingress: { enabled: false },
+  };
+}
+
+// Regular sidecars share the pod network and otherwise both bind port 8080.
+function grafanaSidecarValues() {
+  return {
+    dashboards: grafanaDashboardSidecarValues(),
+    datasources: { env: { HEALTH_PORT: "8082" } },
   };
 }
 
 function grafanaDashboardSidecarValues() {
   return {
+    env: { HEALTH_PORT: "8084" },
     annotations: {
       [DASHBOARD_FOLDER_ANNOTATION]: `${DASHBOARD_ROOT}/Kubernetes`,
     },
