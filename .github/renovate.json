@@ -255,7 +255,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)Earthfile$/"],
-      "matchStrings": ["FROM\\s+(?<depName>[^\\s:@]+(?:/[^\\s:@]+)*):(?<currentValue>[^\\s$]+)"],
+      "matchStrings": ["FROM\\s+(?<depName>[^\\s:@]+(?:/[^\\s:@]+)*):(?<currentValue>[^\\s$@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?"],
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker"
     },
