@@ -80,6 +80,11 @@ function renderBlocking(clientGroups: ClientGroup[]) {
     whiteLists,
     blackLists,
     clientGroupsBlock,
+    loading: {
+      downloads: {
+        timeout: "60s",
+      },
+    },
   };
 }
 

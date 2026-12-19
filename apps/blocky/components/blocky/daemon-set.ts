@@ -1,4 +1,4 @@
-import { Size } from "cdk8s";
+import { Duration, Size } from "cdk8s";
 import {
   ConfigMap,
   Cpu,
@@ -6,6 +6,7 @@ import {
   EnvValue,
   ImagePullPolicy,
   LabelSelector,
+  Probe,
   Protocol,
   Volume,
   type ContainerProps,
@@ -60,6 +61,10 @@ function blockyContainer(configVolume: Volume): ContainerProps {
     name: "blocky",
     image: BLOCKY_IMAGE,
     imagePullPolicy: ImagePullPolicy.IF_NOT_PRESENT,
+    readiness: Probe.fromCommand(["/app/blocky", "healthcheck"], {
+      periodSeconds: Duration.seconds(5),
+      timeoutSeconds: Duration.seconds(5),
+    }),
     ports: [
       { name: "dns-udp", number: 53, protocol: Protocol.UDP },
       { name: "dns-tcp", number: 53, protocol: Protocol.TCP },
