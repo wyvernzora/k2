@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { EnvFieldPaths, EnvValue, Secret, type ISecret } from "cdk8s-plus-32";
 import { Construct } from "constructs";
 
-import { ScriptedJob } from "@k2/cdk-lib";
+import { nameJobForTemplate, ScriptedJob } from "@k2/cdk-lib";
 
 import { PAPERLESS_LABELS, PAPERLESS_SERVICE_NAME } from "../../constants.js";
 
@@ -30,7 +30,7 @@ export class PaperlessSetup extends Construct {
     const appSecret = Secret.fromSecretName(this, "app-secret", props.appSecretName);
     const provisioningSecret = Secret.fromSecretName(this, "provisioning-secret", props.provisioningSecretName);
 
-    new ScriptedJob(this, "job", {
+    const setupJob = new ScriptedJob(this, "job", {
       name: SETUP_JOB_NAME,
       script: {
         path: SETUP_SCRIPT_PATH,
@@ -47,6 +47,7 @@ export class PaperlessSetup extends Construct {
         },
       ],
     });
+    nameJobForTemplate(setupJob.job);
   }
 }
 
