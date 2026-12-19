@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { ApiResource, EnvFieldPaths, EnvValue, Role, RoleBinding, type IServiceAccount } from "cdk8s-plus-32";
 import { Construct } from "constructs";
 
-import { ApexDomain, ScriptedJob, type ScriptedJobRbacRule } from "@k2/cdk-lib";
+import { ApexDomain, nameJobForTemplate, ScriptedJob, type ScriptedJobRbacRule } from "@k2/cdk-lib";
 import { FORGEJO_HOST, FORGEJO_NAMESPACE, FORGEJO_OIDC_CLIENT_ID, FORGEJO_OIDC_SECRET_NAME } from "@k2/forgejo";
 import { POMERIUM_AUTHENTICATE_HOST_PREFIX, POMERIUM_IDP_SECRET_NAME, POMERIUM_NAMESPACE } from "@k2/pomerium";
 
@@ -38,6 +38,8 @@ export class PocketIdSetup extends Construct {
         scriptedJobRbacRule(["get", "list", "patch", "watch"], ApiResource.DEPLOYMENTS),
       ],
     });
+
+    nameJobForTemplate(setupJob.job);
 
     if (setupJob.serviceAccount === undefined) {
       throw new Error("Pocket ID setup job requires a service account");

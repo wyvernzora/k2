@@ -39,7 +39,7 @@
   },
   "scripts": {
     "test:eslint-rules": "tsx build/eslint/rules/*.test.ts",
-    "test:cdk-lib": "tsx --test cdk-lib/volumes/*.test.ts apps/pomerium/components/controller/*.test.ts",
+    "test:cdk-lib": "tsx --test cdk-lib/jobs/*.test.ts cdk-lib/volumes/*.test.ts apps/pomerium/components/controller/*.test.ts",
     "typecheck": "tsc --noEmit"
   }
 }
