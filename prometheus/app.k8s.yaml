@@ -8328,8 +8328,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana
@@ -8346,7 +8346,7 @@ metadata:
     app.kubernetes.io/name: kube-state-metrics
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/version: 2.20.0
-    helm.sh/chart: kube-state-metrics-9.0.1
+    helm.sh/chart: kube-state-metrics-9.1.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -8363,8 +8363,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/part-of: prometheus-node-exporter
-    app.kubernetes.io/version: 1.12.1
-    helm.sh/chart: prometheus-node-exporter-5.1.0
+    app.kubernetes.io/version: 1.13.1
+    helm.sh/chart: prometheus-node-exporter-5.2.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -8382,8 +8382,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-alertmanager
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -8402,8 +8402,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -8422,8 +8422,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -8440,8 +8440,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -8463,8 +8463,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -8479,8 +8479,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana-config-dashboards
@@ -8505,8 +8505,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana
@@ -8547,8 +8547,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_datasource: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8588,8 +8588,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8610,8 +8610,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8632,8 +8632,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8654,8 +8654,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8676,8 +8676,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8698,8 +8698,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8720,8 +8720,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8742,8 +8742,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8764,8 +8764,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8786,8 +8786,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8808,8 +8808,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8830,8 +8830,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8852,8 +8852,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8874,8 +8874,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8896,8 +8896,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8918,8 +8918,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8940,8 +8940,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8962,8 +8962,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -8984,8 +8984,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9006,8 +9006,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9028,8 +9028,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9050,8 +9050,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9072,8 +9072,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9094,8 +9094,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9116,8 +9116,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9138,8 +9138,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     grafana_dashboard: "1"
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
@@ -9156,8 +9156,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana-clusterrole
@@ -9182,7 +9182,7 @@ metadata:
     app.kubernetes.io/name: kube-state-metrics
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/version: 2.20.0
-    helm.sh/chart: kube-state-metrics-9.0.1
+    helm.sh/chart: kube-state-metrics-9.1.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -9395,8 +9395,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9558,8 +9558,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9606,8 +9606,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana-clusterrolebinding
@@ -9630,7 +9630,7 @@ metadata:
     app.kubernetes.io/name: kube-state-metrics
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/version: 2.20.0
-    helm.sh/chart: kube-state-metrics-9.0.1
+    helm.sh/chart: kube-state-metrics-9.1.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -9654,8 +9654,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9678,8 +9678,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9700,8 +9700,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana
@@ -9727,7 +9727,7 @@ metadata:
     app.kubernetes.io/name: kube-state-metrics
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/version: 2.20.0
-    helm.sh/chart: kube-state-metrics-9.0.1
+    helm.sh/chart: kube-state-metrics-9.1.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -9753,8 +9753,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/part-of: prometheus-node-exporter
-    app.kubernetes.io/version: 1.12.1
-    helm.sh/chart: prometheus-node-exporter-5.1.0
+    app.kubernetes.io/version: 1.13.1
+    helm.sh/chart: prometheus-node-exporter-5.2.0
     jobLabel: node-exporter
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9780,8 +9780,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9813,8 +9813,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     jobLabel: coredns
     k2.wyvernzora.io/app: prometheus
@@ -9840,8 +9840,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     jobLabel: kube-etcd
     k2.wyvernzora.io/app: prometheus
@@ -9870,8 +9870,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9896,8 +9896,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -9930,8 +9930,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/part-of: prometheus-node-exporter
-    app.kubernetes.io/version: 1.12.1
-    helm.sh/chart: prometheus-node-exporter-5.1.0
+    app.kubernetes.io/version: 1.13.1
+    helm.sh/chart: prometheus-node-exporter-5.2.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -9953,7 +9953,7 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: prometheus-node-exporter
         app.kubernetes.io/part-of: prometheus-node-exporter
-        app.kubernetes.io/version: 1.12.1
+        app.kubernetes.io/version: 1.13.1
         jobLabel: node-exporter
         release: prometheus
     spec:
@@ -9984,7 +9984,7 @@ spec:
           env:
             - name: HOST_IP
               value: 0.0.0.0
-          image: quay.io/prometheus/node-exporter:v1.12.1-distroless
+          image: quay.io/prometheus/node-exporter:v1.13.1-distroless
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -10072,8 +10072,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana
@@ -10096,7 +10096,7 @@ spec:
       labels:
         app.kubernetes.io/instance: prometheus
         app.kubernetes.io/name: grafana
-        app.kubernetes.io/version: 13.3.1
+        app.kubernetes.io/version: 13.3.2
     spec:
       automountServiceAccountToken: true
       containers:
@@ -10207,12 +10207,12 @@ spec:
               value: /etc/grafana/provisioning
             - name: GF_UNIFIED_STORAGE_INDEX_PATH
               value: /var/lib/grafana-search/bleve
-          image: docker.io/grafana/grafana:13.3.1-distroless
+          image: docker.io/grafana/grafana:13.3.2-distroless
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 10
             httpGet:
-              path: /api/health
+              path: /healthz
               port: grafana
             initialDelaySeconds: 60
             timeoutSeconds: 30
@@ -10296,7 +10296,7 @@ metadata:
     app.kubernetes.io/name: kube-state-metrics
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/version: 2.20.0
-    helm.sh/chart: kube-state-metrics-9.0.1
+    helm.sh/chart: kube-state-metrics-9.1.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -10385,8 +10385,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -10496,8 +10496,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -10525,7 +10525,7 @@ spec:
   alertmanagerConfigSelector: {}
   automountServiceAccountToken: true
   externalUrl: http://prometheus-kube-prometheus-alertmanager.prometheus:9093
-  image: quay.io/prometheus/alertmanager:v0.35.0
+  image: quay.io/prometheus/alertmanager:v0.35.1
   imagePullPolicy: IfNotPresent
   listenLocal: false
   logFormat: logfmt
@@ -10545,7 +10545,7 @@ spec:
     seccompProfile:
       type: RuntimeDefault
   serviceAccountName: prometheus-kube-prometheus-alertmanager
-  version: v0.35.0
+  version: v0.35.1
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingWebhookConfiguration
@@ -10557,8 +10557,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -10596,8 +10596,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -10687,8 +10687,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -10842,8 +10842,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -10874,8 +10874,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11056,8 +11056,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11113,8 +11113,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11148,8 +11148,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11175,8 +11175,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11202,8 +11202,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11229,8 +11229,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11256,8 +11256,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11345,8 +11345,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11493,8 +11493,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11615,8 +11615,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11875,8 +11875,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11906,8 +11906,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -11983,8 +11983,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12008,8 +12008,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12041,8 +12041,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12110,8 +12110,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12161,8 +12161,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12455,8 +12455,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12661,8 +12661,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12775,8 +12775,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -12865,8 +12865,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -13069,8 +13069,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -13112,8 +13112,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -13215,8 +13215,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -13545,8 +13545,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -13575,8 +13575,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -13632,8 +13632,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -13725,8 +13725,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14017,7 +14017,7 @@ metadata:
     app.kubernetes.io/name: kube-state-metrics
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/version: 2.20.0
-    helm.sh/chart: kube-state-metrics-9.0.1
+    helm.sh/chart: kube-state-metrics-9.1.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -14042,8 +14042,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: prometheus-node-exporter
     app.kubernetes.io/part-of: prometheus-node-exporter
-    app.kubernetes.io/version: 1.12.1
-    helm.sh/chart: prometheus-node-exporter-5.1.0
+    app.kubernetes.io/version: 1.13.1
+    helm.sh/chart: prometheus-node-exporter-5.2.0
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
     release: prometheus
@@ -14074,8 +14074,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14106,8 +14106,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14139,8 +14139,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14191,8 +14191,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14224,8 +14224,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14361,8 +14361,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14397,8 +14397,8 @@ metadata:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14430,8 +14430,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14492,8 +14492,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana-test
@@ -14512,8 +14512,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14531,8 +14531,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana-test
@@ -14559,8 +14559,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14590,8 +14590,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14619,8 +14619,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14657,8 +14657,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14683,8 +14683,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: prometheus
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.3.1
-    helm.sh/chart: grafana-14.5.0
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.6.1
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
   name: prometheus-grafana-test
@@ -14741,8 +14741,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14759,8 +14759,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
         app.kubernetes.io/part-of: kube-prometheus-stack
-        app.kubernetes.io/version: 93.4.1
-        chart: kube-prometheus-stack-93.4.1
+        app.kubernetes.io/version: 93.11.1
+        chart: kube-prometheus-stack-93.11.1
         heritage: Helm
         release: prometheus
       name: prometheus-kube-prometheus-admission-create
@@ -14807,8 +14807,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
     app.kubernetes.io/part-of: kube-prometheus-stack
-    app.kubernetes.io/version: 93.4.1
-    chart: kube-prometheus-stack-93.4.1
+    app.kubernetes.io/version: 93.11.1
+    chart: kube-prometheus-stack-93.11.1
     heritage: Helm
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
@@ -14825,8 +14825,8 @@ spec:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
         app.kubernetes.io/part-of: kube-prometheus-stack
-        app.kubernetes.io/version: 93.4.1
-        chart: kube-prometheus-stack-93.4.1
+        app.kubernetes.io/version: 93.11.1
+        chart: kube-prometheus-stack-93.11.1
         heritage: Helm
         release: prometheus
       name: prometheus-kube-prometheus-admission-patch
