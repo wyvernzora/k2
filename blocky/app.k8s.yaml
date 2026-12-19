@@ -341,6 +341,9 @@ data:
           - default
         default:
           - default
+      loading:
+        downloads:
+          timeout: 60s
     ports:
       dns: 53
       http: 4000
@@ -366,7 +369,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/blocky-config: 3d77b5a68edaca9e8fe363c2b6fbf4f5e2b85e03a43296cc9f4517fd672a17bd
+        checksum/blocky-config: a79cefe1fb9b69a497274fe2c238b0a033cba03a3c9a7a682cf8c495b293bdc2
       labels:
         app.kubernetes.io/component: resolver
         app.kubernetes.io/name: blocky
@@ -398,6 +401,14 @@ spec:
             - containerPort: 4000
               name: http
               protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+                - /app/blocky
+                - healthcheck
+            failureThreshold: 3
+            periodSeconds: 5
+            timeoutSeconds: 5
           resources:
             limits:
               cpu: 250m
