@@ -1,7 +1,7 @@
 VERSION 0.8
 
 image:
-    FROM willhallonline/ansible:2.20.11-alpine-3.22@sha256:4185a19c09c58265a7877f04b1890b099bf058e816fd5abdb6b7a1c61481b560
+    FROM willhallonline/ansible:2.21.5-alpine-3.22@sha256:3f1a693c9774766a9e18aa1de7110b646dc33c14af4ebc2d1328019a907bf627
     USER root
     WORKDIR /ansible
 
