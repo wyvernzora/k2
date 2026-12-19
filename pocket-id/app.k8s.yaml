@@ -805,7 +805,7 @@ metadata:
   labels:
     k2.wyvernzora.io/app: pocket-id
     k2.wyvernzora.io/component: pocket-id
-  name: setup
+  name: setup-d67fcae2197e
   namespace: pocket-id
 spec:
   backoffLimit: 6

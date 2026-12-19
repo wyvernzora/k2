@@ -711,7 +711,7 @@ metadata:
   labels:
     k2.wyvernzora.io/app: paperless
     k2.wyvernzora.io/component: paperless
-  name: setup
+  name: setup-db872ad2b14a
   namespace: paperless
 spec:
   backoffLimit: 6
