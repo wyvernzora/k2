@@ -5,8 +5,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg
@@ -19,8 +19,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-controller-manager-config
@@ -35,9 +35,9 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
+    app.kubernetes.io/version: 1.31.0
     cnpg.io/reload: ""
-    helm.sh/chart: cloudnative-pg-0.29.2
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-default-monitoring
@@ -535,8 +535,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg-postgresql
@@ -573,8 +573,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg-postgresql-view
@@ -606,8 +606,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg-postgresql-edit
@@ -641,8 +641,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg-postgresql
@@ -662,8 +662,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg
@@ -712,6 +712,12 @@ rules:
       - list
       - patch
       - watch
+  - apiGroups:
+      - ""
+    resources:
+      - pods/resize
+    verbs:
+      - patch
   - apiGroups:
       - ""
     resources:
@@ -893,8 +899,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg
@@ -915,8 +921,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-webhook-service
@@ -938,8 +944,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-cloudnative-pg
@@ -953,9 +959,9 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 035959d256ac68daeb6f9495d976cbc877eb87ec78f52e4d4b71554cb869f5b8
-        checksum/monitoring-config: 1c596e0ac75cd7514ca1fb7344ebc8327c585b4bb4fcdff0ee3b4ab8be7928b1
-        checksum/rbac: 622d86de3be60b1ff3ec3d1277b0c17f74fb67ab4e07e66239bf1dd784bfdf7e
+        checksum/config: 56c370cbd21533fcf6c1ea38f5ec951d81214f7a1806aff994493b2c34adea48
+        checksum/monitoring-config: a50793d44878fdbba4c4eed25ed1f8683a0d8140153662970477b3e99fdd4feb
+        checksum/rbac: 59a48fe62fa6b05c08ff94172e798b6fc1f432cd8a56b43ee0f7c61129320523
       labels:
         app.kubernetes.io/instance: cnpg
         app.kubernetes.io/name: cloudnative-pg
@@ -971,7 +977,7 @@ spec:
             - /manager
           env:
             - name: OPERATOR_IMAGE_NAME
-              value: ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2
+              value: ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0
             - name: OPERATOR_NAMESPACE
               valueFrom:
                 fieldRef:
@@ -982,7 +988,7 @@ spec:
               value: postgresql
             - name: ENABLE_WEBHOOK_NAMESPACE_SUFFIX
               value: "true"
-          image: ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2
+          image: ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet:
@@ -1068,8 +1074,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-mutating-webhook-configuration-postgresql
@@ -1190,8 +1196,8 @@ metadata:
     app.kubernetes.io/instance: cnpg
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: cloudnative-pg
-    app.kubernetes.io/version: 1.30.2
-    helm.sh/chart: cloudnative-pg-0.29.2
+    app.kubernetes.io/version: 1.31.0
+    helm.sh/chart: cloudnative-pg-0.30.0
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: cnpg
   name: cnpg-validating-webhook-configuration-postgresql
