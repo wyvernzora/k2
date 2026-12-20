@@ -136,6 +136,20 @@ rules:
   - apiGroups:
       - tailscale.com
     resources:
+      - dnsconfigs/finalizers
+      - proxygroups/finalizers
+      - recorders/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ""
+    resources:
+      - services/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - tailscale.com
+    resources:
       - tailnets
       - tailnets/status
     verbs:
@@ -309,37 +323,6 @@ rules:
       - delete
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  labels:
-    k2.wyvernzora.io/app: tailscale
-    k2.wyvernzora.io/component: tailscale-operator
-  name: proxies
-  namespace: tailscale
-rules:
-  - apiGroups:
-      - ""
-    resources:
-      - secrets
-    verbs:
-      - create
-      - delete
-      - deletecollection
-      - get
-      - list
-      - patch
-      - update
-      - watch
-  - apiGroups:
-      - ""
-    resources:
-      - events
-    verbs:
-      - create
-      - patch
-      - get
----
-apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
@@ -354,23 +337,6 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: operator
-    namespace: tailscale
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  labels:
-    k2.wyvernzora.io/app: tailscale
-    k2.wyvernzora.io/component: tailscale-operator
-  name: proxies
-  namespace: tailscale
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: Role
-  name: proxies
-subjects:
-  - kind: ServiceAccount
-    name: proxies
     namespace: tailscale
 ---
 apiVersion: apps/v1
@@ -419,7 +385,7 @@ spec:
             - name: CLIENT_SECRET_FILE
               value: /oauth/client_secret
             - name: PROXY_IMAGE
-              value: tailscale/tailscale:v1.104.7
+              value: tailscale/tailscale:v1.106.5
             - name: PROXY_TAGS
               value: tag:k8s
             - name: APISERVER_PROXY
@@ -436,7 +402,7 @@ spec:
                   fieldPath: metadata.uid
             - name: OPERATOR_SHARED_ACME_ACCOUNT_KEY
               value: "false"
-          image: tailscale/k8s-operator:v1.104.7
+          image: tailscale/k8s-operator:v1.106.5
           imagePullPolicy: Always
           name: operator
           volumeMounts:
