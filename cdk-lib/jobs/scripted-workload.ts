@@ -19,7 +19,7 @@ import type { Construct } from "constructs";
 import { Namespace } from "../context/namespace.js";
 import { oci } from "../oci.js";
 
-const JOB_RUNNER_IMAGE = oci`ghcr.io/wyvernzora/k2-job-runner:v2@sha256:2418191d890441cd414034fea5e286e73fa109ede20980c3b8c9a1ef39397860`;
+const JOB_RUNNER_IMAGE = oci`ghcr.io/wyvernzora/k2-job-runner:v2@sha256:ad1e1dece465a9c997c30b96b810ce4ed563f6feb42a811399597be2411a44dd`;
 const SCRIPTED_WORKLOAD_TYPE_LABEL = "k2.wyvernzora.io/scripted-workload-type";
 const SCRIPT_MOUNT_PATH = "/scripts";
 const SCRIPT_VOLUME_NAME = "script";
