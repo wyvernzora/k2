@@ -805,7 +805,7 @@ metadata:
   labels:
     k2.wyvernzora.io/app: pocket-id
     k2.wyvernzora.io/component: pocket-id
-  name: setup-d67fcae2197e
+  name: setup-f9de55a05bc0
   namespace: pocket-id
 spec:
   backoffLimit: 6
@@ -889,7 +889,7 @@ spec:
               value: proxmox-admins
             - name: PROXMOX_USERNAME
               value: wyvernzora
-          image: ghcr.io/wyvernzora/k2-job-runner:v2@sha256:2418191d890441cd414034fea5e286e73fa109ede20980c3b8c9a1ef39397860
+          image: ghcr.io/wyvernzora/k2-job-runner:v2@sha256:ad1e1dece465a9c997c30b96b810ce4ed563f6feb42a811399597be2411a44dd
           imagePullPolicy: IfNotPresent
           name: script
           resources:
