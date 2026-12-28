@@ -221,7 +221,7 @@ spec:
               value: private
             - name: FORGEJO__repository__DEFAULT_PUSH_CREATE_PRIVATE
               value: "true"
-          image: codeberg.org/forgejo/forgejo:16-rootless
+          image: codeberg.org/forgejo/forgejo:17-rootless
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 6
@@ -566,7 +566,7 @@ metadata:
   labels:
     k2.wyvernzora.io/app: forgejo
     k2.wyvernzora.io/component: forgejo
-  name: setup
+  name: setup-0e90807df510
   namespace: forgejo
 spec:
   backoffLimit: 6
@@ -721,7 +721,7 @@ spec:
                   name: forgejo-oidc
             - name: OIDC_DISCOVERY_URL
               value: http://pocket-id.pocket-id.svc.cluster.local/.well-known/openid-configuration
-          image: codeberg.org/forgejo/forgejo:16-rootless
+          image: codeberg.org/forgejo/forgejo:17-rootless
           imagePullPolicy: IfNotPresent
           name: setup
           resources:
