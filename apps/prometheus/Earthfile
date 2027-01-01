@@ -21,3 +21,6 @@ hardware-test:
     RUN jq -e '[.panels[] | select(.type == "stat") | .targets[]] | length == 4 and all(.instant and .range == false)' board.json
     RUN jq -e '.panels[] | select(.title == "CPU busy") | .targets[0].expr | contains("k2_hardware_cpu_seconds_total{")' board.json
     RUN yq -e 'select(.kind == "ScrapeConfig" and .metadata.name == "host-hardware") | .spec.metricRelabelings[] | select(.sourceLabels[0] == "__name__" and .regex == "node_cpu_seconds_total" and .targetLabel == "__name__" and .replacement == "k2_hardware_cpu_seconds_total")' manifest.yaml
+    RUN yq -e 'select(.kind == "ScrapeConfig" and .metadata.name == "host-hardware") | .spec.staticConfigs[] | select(.labels.instance == "rumi" and .targets[0] == "10.10.8.1:9100")' manifest.yaml
+    RUN yq -er 'select(.metadata.name == "k2-grafana-dashboard-k2-hardware-rumi") | .data."k2-hardware-rumi.json"' manifest.yaml > rumi.json
+    RUN jq -e '.panels[] | select(.id == 4) | (.title | contains("uplink NIC")) and (.targets[0].expr | contains("0000:c1:00.0"))' rumi.json

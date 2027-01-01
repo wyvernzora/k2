@@ -46,3 +46,16 @@ tests:
       - expr: 'count(ALERTS{alertname="HardwarePcieUncorrectableTotal",alertstate="firing",error_class="nonfatal"})'
         eval_time: 16m
         exp_samples: [{labels: '{}', value: 1}]
+  - interval: 1m
+    input_series:
+      - series: 'up{job="host-hardware",instance="rumi"}'
+        values: '1+0x6'
+      - series: 'node_network_up{job="host-hardware",instance="rumi",device="enp193s0f0np0"}'
+        values: '1+0x6'
+    promql_expr_test:
+      - expr: 'count(ALERTS{instance="rumi",alertname="HardwareMetricsMissing",alertstate="firing",bdf="0000:c1:00.0"})'
+        eval_time: 6m
+        exp_samples: [{labels: '{}', value: 4}]
+      - expr: 'ALERTS{instance="rumi",alertname=~"HardwareUplinkDown|HardwareTargetDown"}'
+        eval_time: 6m
+        exp_samples: []
