@@ -306,7 +306,7 @@ function hardwareDashboard(host: HardwareHost): DashboardSpec {
   const nic = `${target},device="${host.uplink}"`;
   const up = `up{${target}}`;
   const online = ` and on(instance) (${up} == 1)`;
-  const bad = `k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}`;
+  const bad = `k2_hardware_bad_dllp_total{${target},bdf="${host.uplinkPcie.bdf}"}`;
   const age = `time() - k2_hardware_last_success_seconds{${target},source=~"ipmi|aer"}`;
   const fresh = (source: string) =>
     ` and on(instance) (time() - k2_hardware_last_success_seconds{${target},source="${source}"} < 180)`;
@@ -316,7 +316,12 @@ function hardwareDashboard(host: HardwareHost): DashboardSpec {
     currentStat(1, "Exporter up", up, 0),
     currentStat(2, "Oldest collection", `max((${age})${ipmi}${aer}${online})`, 6, "s"),
     currentStat(3, `${host.uplink} link up`, `node_network_up{${nic}}${online}`, 12),
-    currentStat(4, "BadDLLP · uplink root · 24h", `increase(${bad}[24h]) and ${bad}${aer}${online}`, 18),
+    currentStat(
+      4,
+      `BadDLLP · uplink ${host.uplinkPcie.label} · 24h`,
+      `increase(${bad}[24h]) and ${bad}${aer}${online}`,
+      18,
+    ),
     timeSeries(
       5,
       "BMC temperatures",

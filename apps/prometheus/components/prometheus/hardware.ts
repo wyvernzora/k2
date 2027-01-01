@@ -4,14 +4,22 @@ import { ClusterContext } from "@k2/cdk-lib";
 
 import type { ScrapeConfigProps } from "../../crds/monitoring.coreos.com.js";
 
-// Enrollment is explicit. Sensor names, active uplink and root port are host-specific.
+// Enrollment is explicit. Sensor names, active uplink and PCIe counter source are host-specific.
 export const hardwareHosts = [
   {
     name: "shuna",
     uplink: "mb0",
-    rootPort: "0000:40:01.3",
+    uplinkPcie: { bdf: "0000:40:01.3", label: "root" },
     temperatures: ["Card Side Temp", "BCM57416_Temp", "CPU Temp"],
     fans: ["FAN1", "FAN2", "FAN5", "FAN6", "FAN7"],
+  },
+  {
+    name: "rumi",
+    uplink: "enp193s0f0np0",
+    // TrueNAS exposes AER on the E810 itself, but not its upstream bridge 0000:c0:03.1.
+    uplinkPcie: { bdf: "0000:c1:00.0", label: "NIC" },
+    temperatures: ["Card Side Temp", "BCM57416_Temp", "CPU Temp", "MB Temp"],
+    fans: ["FAN1"],
   },
 ];
 

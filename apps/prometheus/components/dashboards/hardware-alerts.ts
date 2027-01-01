@@ -14,7 +14,7 @@ function hardwareGroup(host: HardwareHost) {
   const target = `job="host-hardware",instance="${host.name}"`;
   const up = `up{${target}}`;
   const uplink = `node_network_up{${target},device="${host.uplink}"}`;
-  const bad = `k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}`;
+  const bad = `k2_hardware_bad_dllp_total{${target},bdf="${host.uplinkPcie.bdf}"}`;
   const temp = `k2_hardware_temperature_celsius{${target}}`;
   const limit = `k2_hardware_temperature_limit_celsius{${target}}`;
   const ipmi = `k2_hardware_last_success_seconds{${target},source="ipmi"}`;
@@ -91,7 +91,7 @@ function missingMetrics(host: HardwareHost, target: string, bad: string) {
   const expected = [
     bad,
     ...["correctable", "fatal", "nonfatal"].map(
-      severity => `k2_hardware_aer_errors_total{${target},bdf="${host.rootPort}",error_class="${severity}"}`,
+      severity => `k2_hardware_aer_errors_total{${target},bdf="${host.uplinkPcie.bdf}",error_class="${severity}"}`,
     ),
     `node_hwmon_temp_celsius{${target}}`,
     ...host.temperatures.flatMap(sensor => [
