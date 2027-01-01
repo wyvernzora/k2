@@ -175,9 +175,18 @@
       "matchUpdateTypes": ["digest"],
       "groupName": "Kura main image suite",
       "groupSlug": "kura-main-image-suite",
-      "minimumGroupSize": 4,
-      "automergeType": "pr",
-      "automerge": true
+      "minimumGroupSize": 4
+    },
+    {
+      "description": "Kura image updates deploy through Argo CD; merge them by hand. Overrides the own-images automerge above.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/wyvernzora/kura/library-manager",
+        "ghcr.io/wyvernzora/kura/gateway",
+        "ghcr.io/wyvernzora/kura/release-indexer",
+        "ghcr.io/wyvernzora/kura/n8n-nodes"
+      ],
+      "automerge": false
     },
     {
       "matchDatasources": ["docker"],
