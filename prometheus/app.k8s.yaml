@@ -7077,6 +7077,565 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   annotations:
+    k8s-sidecar-target-directory: /tmp/dashboards/Infrastructure
+  labels:
+    grafana_dashboard: "1"
+    k2.wyvernzora.io/app: prometheus
+    k2.wyvernzora.io/component: prometheus
+  name: k2-grafana-dashboard-k2-hardware-shuna
+  namespace: prometheus
+data:
+  k2-hardware-shuna.json: |-
+    {
+      "editable": true,
+      "refresh": "30s",
+      "schemaVersion": 39,
+      "tags": [
+        "k2"
+      ],
+      "time": {
+        "from": "now-24h",
+        "to": "now"
+      },
+      "timezone": "browser",
+      "title": "K2 / Hardware / shuna",
+      "uid": "k2-hardware-shuna",
+      "panels": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "noValue": "Unknown"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 0,
+            "y": 0
+          },
+          "id": 1,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "last"
+              ],
+              "fields": "",
+              "values": false
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "up{job=\"host-hardware\",instance=\"shuna\"}",
+              "refId": "A",
+              "instant": true,
+              "range": false
+            }
+          ],
+          "title": "Exporter up",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "noValue": "Unknown"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 6,
+            "y": 0
+          },
+          "id": 2,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "last"
+              ],
+              "fields": "",
+              "values": false
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "max((time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=~\"ipmi|aer\"}) and on(instance) (time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=\"ipmi\"} < 180) and on(instance) (time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=\"aer\"} < 180) and on(instance) (up{job=\"host-hardware\",instance=\"shuna\"} == 1))",
+              "refId": "A",
+              "instant": true,
+              "range": false
+            }
+          ],
+          "title": "Oldest collection",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "noValue": "Unknown"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 12,
+            "y": 0
+          },
+          "id": 3,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "last"
+              ],
+              "fields": "",
+              "values": false
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "node_network_up{job=\"host-hardware\",instance=\"shuna\",device=\"mb0\"} and on(instance) (up{job=\"host-hardware\",instance=\"shuna\"} == 1)",
+              "refId": "A",
+              "instant": true,
+              "range": false
+            }
+          ],
+          "title": "mb0 link up",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "noValue": "Unknown"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 18,
+            "y": 0
+          },
+          "id": 4,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "last"
+              ],
+              "fields": "",
+              "values": false
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "increase(k2_hardware_bad_dllp_total{job=\"host-hardware\",instance=\"shuna\",bdf=\"0000:40:01.3\"}[24h]) and k2_hardware_bad_dllp_total{job=\"host-hardware\",instance=\"shuna\",bdf=\"0000:40:01.3\"} and on(instance) (time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=\"aer\"} < 180) and on(instance) (up{job=\"host-hardware\",instance=\"shuna\"} == 1)",
+              "refId": "A",
+              "instant": true,
+              "range": false
+            }
+          ],
+          "title": "BadDLLP · uplink root · 24h",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "celsius"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 4
+          },
+          "id": 5,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "k2_hardware_temperature_celsius{job=\"host-hardware\",instance=\"shuna\"} and on(instance) (time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=\"ipmi\"} < 180)",
+              "legendFormat": "{{sensor}}",
+              "refId": "A"
+            }
+          ],
+          "title": "BMC temperatures",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "rpm"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 12
+          },
+          "id": 6,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "k2_hardware_fan_rpm{job=\"host-hardware\",instance=\"shuna\"} and on(instance) (time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=\"ipmi\"} < 180)",
+              "legendFormat": "{{sensor}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Fans",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "celsius"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 20
+          },
+          "id": 7,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "node_hwmon_temp_celsius{job=\"host-hardware\",instance=\"shuna\"}",
+              "legendFormat": "{{chip}} · {{sensor}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Hardware sensors",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 28
+          },
+          "id": 8,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "sum by (instance, error_class) (increase(k2_hardware_aer_errors_total{job=\"host-hardware\",instance=\"shuna\"}[5m])) and on(instance) (time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=\"aer\"} < 180)",
+              "legendFormat": "{{error_class}}",
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "increase(k2_hardware_bad_dllp_total{job=\"host-hardware\",instance=\"shuna\",bdf=\"0000:40:01.3\"}[5m]) and on(instance) (time() - k2_hardware_last_success_seconds{job=\"host-hardware\",instance=\"shuna\",source=\"aer\"} < 180)",
+              "legendFormat": "BadDLLP · {{bdf}}",
+              "refId": "B"
+            }
+          ],
+          "title": "PCIe errors · 5 min increase",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bps"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 36
+          },
+          "id": 9,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "rate(node_network_receive_bytes_total{job=\"host-hardware\",instance=\"shuna\",device=\"mb0\"}[$__rate_interval]) * 8",
+              "legendFormat": "RX",
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "rate(node_network_transmit_bytes_total{job=\"host-hardware\",instance=\"shuna\",device=\"mb0\"}[$__rate_interval]) * 8",
+              "legendFormat": "TX",
+              "refId": "B"
+            }
+          ],
+          "title": "mb0 traffic",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percent"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 44
+          },
+          "id": 10,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "100 * (1 - avg(rate(k2_hardware_cpu_seconds_total{job=\"host-hardware\",instance=\"shuna\",mode=\"idle\"}[$__rate_interval])))",
+              "legendFormat": "CPU",
+              "refId": "A"
+            }
+          ],
+          "title": "CPU busy",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 52
+          },
+          "id": 11,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "increase(node_network_receive_drop_total{job=\"host-hardware\",instance=\"shuna\",device=\"mb0\"}[5m])",
+              "legendFormat": "Dropped",
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "increase(node_network_receive_errs_total{job=\"host-hardware\",instance=\"shuna\",device=\"mb0\"}[5m])",
+              "legendFormat": "Errors",
+              "refId": "B"
+            }
+          ],
+          "title": "mb0 receive drops and errors · 5 min increase",
+          "type": "timeseries"
+        }
+      ],
+      "graphTooltip": 1
+    }
+immutable: false
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  annotations:
     k8s-sidecar-target-directory: /tmp/dashboards/Networking
   labels:
     grafana_dashboard: "1"
@@ -8160,6 +8719,100 @@ metadata:
   labels:
     k2.wyvernzora.io/app: prometheus
     k2.wyvernzora.io/component: prometheus
+  name: host-hardware-alerts
+  namespace: prometheus
+spec:
+  groups:
+    - name: k2.hardware.shuna
+      rules:
+        - alert: HardwareTargetDown
+          annotations:
+            summary: "{{ $labels.instance }} · Cannot scrape host hardware"
+          expr: up{job="host-hardware",instance="shuna"} == 0 or absent(up{job="host-hardware",instance="shuna"})
+          for: 5m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: critical
+        - alert: HardwareCollectorStale
+          annotations:
+            summary: "{{ $labels.instance }} · Missing or stale {{ $labels.source }} metrics"
+          expr: (time() - k2_hardware_last_success_seconds{job="host-hardware",instance="shuna"} > 180 or absent(k2_hardware_last_success_seconds{job="host-hardware",instance="shuna",source="ipmi"}) or absent(k2_hardware_last_success_seconds{job="host-hardware",instance="shuna",source="aer"})) and on(instance) (up{job="host-hardware",instance="shuna"} == 1)
+          for: 2m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: warning
+        - alert: HardwareMetricsMissing
+          annotations:
+            summary: "{{ $labels.instance }} · Missing hardware reading {{ $labels.sensor }} {{ $labels.bdf }} {{ $labels.error_class }}"
+          expr: (absent(k2_hardware_bad_dllp_total{job="host-hardware",instance="shuna",bdf="0000:40:01.3"}) or absent(k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",bdf="0000:40:01.3",error_class="correctable"}) or absent(k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",bdf="0000:40:01.3",error_class="fatal"}) or absent(k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",bdf="0000:40:01.3",error_class="nonfatal"}) or absent(node_hwmon_temp_celsius{job="host-hardware",instance="shuna"}) or absent(k2_hardware_temperature_celsius{job="host-hardware",instance="shuna",sensor="Card Side Temp"}) or absent(k2_hardware_temperature_limit_celsius{job="host-hardware",instance="shuna",sensor="Card Side Temp"}) or absent(k2_hardware_temperature_celsius{job="host-hardware",instance="shuna",sensor="BCM57416_Temp"}) or absent(k2_hardware_temperature_limit_celsius{job="host-hardware",instance="shuna",sensor="BCM57416_Temp"}) or absent(k2_hardware_temperature_celsius{job="host-hardware",instance="shuna",sensor="CPU Temp"}) or absent(k2_hardware_temperature_limit_celsius{job="host-hardware",instance="shuna",sensor="CPU Temp"}) or absent(k2_hardware_fan_rpm{job="host-hardware",instance="shuna",sensor="FAN1"}) or absent(k2_hardware_fan_rpm{job="host-hardware",instance="shuna",sensor="FAN2"}) or absent(k2_hardware_fan_rpm{job="host-hardware",instance="shuna",sensor="FAN5"}) or absent(k2_hardware_fan_rpm{job="host-hardware",instance="shuna",sensor="FAN6"}) or absent(k2_hardware_fan_rpm{job="host-hardware",instance="shuna",sensor="FAN7"})) and on(instance) (up{job="host-hardware",instance="shuna"} == 1)
+          for: 5m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: warning
+        - alert: HardwareTemperatureHigh
+          annotations:
+            summary: "{{ $labels.instance }} · {{ $labels.sensor }} reached its BMC upper threshold ({{ $value }} °C)"
+          expr: (k2_hardware_temperature_celsius{job="host-hardware",instance="shuna"} >= k2_hardware_temperature_limit_celsius{job="host-hardware",instance="shuna"}) and on(instance) (time() - k2_hardware_last_success_seconds{job="host-hardware",instance="shuna",source="ipmi"} < 180)
+          for: 1m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: warning
+        - alert: HardwareFanStopped
+          annotations:
+            summary: "{{ $labels.instance }} · {{ $labels.sensor }} stopped"
+          expr: (k2_hardware_fan_rpm{job="host-hardware",instance="shuna",sensor=~"FAN1|FAN2|FAN5|FAN6|FAN7"} == 0) and on(instance) (time() - k2_hardware_last_success_seconds{job="host-hardware",instance="shuna",source="ipmi"} < 180)
+          for: 1m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: critical
+        - alert: HardwareUplinkDown
+          annotations:
+            summary: "{{ $labels.instance }} · Uplink {{ $labels.device }} is down or missing"
+          expr: (node_network_up{job="host-hardware",instance="shuna",device="mb0"} == 0 or absent(node_network_up{job="host-hardware",instance="shuna",device="mb0"})) and on(instance) (up{job="host-hardware",instance="shuna"} == 1)
+          for: 2m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: critical
+        - alert: HardwarePcieCorrectedBurst
+          annotations:
+            summary: "{{ $labels.instance }} · At least 10 corrected PCIe errors per hour on {{ $labels.bdf }}"
+          expr: increase(k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",error_class="correctable"}[1h]) >= 10
+          for: 0m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: warning
+        - alert: HardwarePcieUncorrectable
+          annotations:
+            summary: "{{ $labels.instance }} · New {{ $labels.error_class }} PCIe errors on {{ $labels.bdf }}"
+          expr: increase(k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",error_class=~"nonfatal|fatal"}[10m]) > 0
+          for: 0m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: critical
+        - alert: HardwarePcieUncorrectableTotal
+          annotations:
+            summary: "{{ $labels.instance }} · Last observed {{ $labels.error_class }} PCIe total on {{ $labels.bdf }} is {{ $value }}"
+          expr: k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",error_class=~"nonfatal|fatal"} > 0
+          for: 0m
+          labels:
+            instance: shuna
+            k2_component: host-hardware
+            severity: warning
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  labels:
+    k2.wyvernzora.io/app: prometheus
+    k2.wyvernzora.io/component: prometheus
   name: storage-appliance-alerts
   namespace: prometheus
 spec:
@@ -8321,6 +8974,29 @@ spec:
         role: storage
       targets:
         - 10.10.9.250:9100
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  labels:
+    k2.wyvernzora.io/app: prometheus
+    k2.wyvernzora.io/component: prometheus
+  name: host-hardware
+  namespace: prometheus
+spec:
+  jobName: host-hardware
+  metricRelabelings:
+    - regex: node_cpu_seconds_total
+      replacement: k2_hardware_cpu_seconds_total
+      sourceLabels:
+        - __name__
+      targetLabel: __name__
+  scrapeInterval: 30s
+  staticConfigs:
+    - labels:
+        instance: shuna
+      targets:
+        - 10.10.7.4:9100
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -15240,6 +15916,12 @@ specs:
                 - matchPattern: "*"
       - toCIDR:
           - 10.10.9.250/32
+        toPorts:
+          - ports:
+              - port: "9100"
+                protocol: TCP
+      - toCIDR:
+          - 10.10.7.4/32
         toPorts:
           - ports:
               - port: "9100"
