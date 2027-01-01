@@ -16,7 +16,7 @@ egress only.
    management address is unavailable during boot.
 2. Enroll each host in `apps/prometheus/components/prometheus/hardware.ts`.
    Its name must have a static DNS record in the cluster config. Check the
-   active interface, upstream PCI address and populated sensors on that host.
+   active interface, PCIe counter source and populated sensors on that host.
    Select temperature sensors that report an upper threshold. Enrollment
    creates a scrape target, narrow egress rule, Infrastructure dashboard and
    alert group. Install the exporter before deploying the scrape target.
@@ -53,6 +53,30 @@ prometheus-client and access to the respective local interfaces. Run
 node exporter with hwmon, CPU, netdev, netclass and the textfile directory.
 The collector needs no Proxmox API, BMC network credentials or fan controls.
 A missing or inaccessible adapter cannot supply a direct temperature.
+
+### Rumi on TrueNAS
+
+Rumi uses a separately approved TrueNAS POSTINIT command,
+`/bin/sh /mnt/data/k2-monitoring/rumi-start.sh`. The Ansible playbook
+does not install or invoke this script. Keep the directory owned by root
+and writable only by root. Its files are:
+
+- `files/rumi-start.sh` and `files/collect.py` from this role.
+- `node_exporter` from the upstream v1.13.1 Linux amd64 archive
+  (archive SHA-256 `5c00c5234f1ee45900b25539a5a0ab82146a098c15c16a4ec3bc855b597a6477`).
+- The PyPI prometheus-client 0.27.0 wheel named `prometheus_client.whl`
+  (SHA-256 `1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78`).
+- `SHA256SUMS` for those four installed files, generated before transfer.
+
+The hook starts transient systemd timers and an unprivileged exporter.
+Only K2 worker LAN addresses 10.10.9.14 through 10.10.9.17 may scrape
+10.10.8.1 on TCP 9100. After TrueNAS upgrades, verify the per-service
+IP filter from both a worker and an excluded source, both timestamps
+under `/run/k2-monitoring`, and the hardware sensors. The E810 exposes
+AER on the NIC itself. Its upstream bridge has no AER files on TrueNAS
+25.10.5. Shuna uses its upstream root port.
+
+### Validation
 
 Run `earthly ./ansible+syntax-check` and `earthly ./ansible+monitoring-test`
 from the repository root to check playbook syntax, enrollment decisions and
