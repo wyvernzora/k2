@@ -118,7 +118,7 @@ spec:
                   name: kura-tvdb
             - name: TZ
               value: America/Los_Angeles
-          image: ghcr.io/wyvernzora/kura/library-manager:main@sha256:04d8ceea9a17856921184aa6ee192adae17a57654e0a56e598c89781f7f1356b
+          image: ghcr.io/wyvernzora/kura/library-manager:main@sha256:e243fe3e0b652c1e5f318dddd093b3b8809ebc01ecf165bd95fb431a7cf97dee
           imagePullPolicy: Always
           livenessProbe:
             failureThreshold: 3
@@ -274,7 +274,7 @@ spec:
               value: /config
             - name: XDG_DATA_HOME
               value: /data
-          image: ghcr.io/wyvernzora/kura/gateway:main@sha256:29646c702b6368c091bd0066c918d4d1df0432d6c8bfc3bffb14a2d960c656f4
+          image: ghcr.io/wyvernzora/kura/gateway:main@sha256:d65d4f2817eaeddfcc66dfbcf55eae57df169d088bc01697186c98e72bdd9a4f
           imagePullPolicy: Always
           livenessProbe:
             failureThreshold: 3
@@ -565,7 +565,7 @@ spec:
                   name: release-indexer-credentials
             - name: TZ
               value: America/Los_Angeles
-          image: ghcr.io/wyvernzora/kura/release-indexer:main@sha256:e25f3bca97a0dafb75454bc7566b887d5c7b671ec6766a558ec139b998d08214
+          image: ghcr.io/wyvernzora/kura/release-indexer:main@sha256:b983eee3c56a0189e38fd30113e8fcf100d0ce00443c9e7ffbed14657150a719
           imagePullPolicy: Always
           livenessProbe:
             failureThreshold: 6

@@ -430,7 +430,7 @@ spec:
         - env:
             - name: KURA_NODES_TARGET
               value: /opt/n8n/custom
-          image: ghcr.io/wyvernzora/kura/n8n-nodes:main@sha256:a907e7e5970732e0699175fdf611adbf151c87cd2be705695491c810c833e984
+          image: ghcr.io/wyvernzora/kura/n8n-nodes:main@sha256:fbf7e268cbd635cefd1320b9078b5d032907027d5cbc2fd80eacc4fb642f3e18
           imagePullPolicy: Always
           name: install-kura-nodes
           resources:
