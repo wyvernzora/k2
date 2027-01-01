@@ -4,6 +4,8 @@ import { endpoint, tcp, udp, type CidrTarget, type PolicyEndpoint, type PortSpec
 import { TailscaleConnector } from "./components/connector.js";
 import { TailscaleOperator } from "./components/tailscale-operator.js";
 
+export * as crd from "./lib/crd.js";
+
 const TAILSCALE_NAMESPACE = "tailscale";
 const CONNECTOR_NAME = "k2-router";
 const TAILNET_IPV4_CIDRS = ["100.64.0.0/10"];
@@ -23,6 +25,18 @@ function tailnetClients(...ports: PortSpec[]): CidrTarget {
 }
 
 export const workloads = {
+  proxyGroup(name: string): PolicyEndpoint {
+    return endpoint(
+      TAILSCALE_NAMESPACE,
+      {
+        "tailscale.com/managed": "true",
+        "tailscale.com/parent-resource": name,
+        "tailscale.com/parent-resource-type": "proxygroup",
+      },
+      name,
+    );
+  },
+
   router(): PolicyEndpoint {
     return endpoint(
       TAILSCALE_NAMESPACE,
