@@ -34,10 +34,21 @@
   lineinfile:
     path: /etc/default/prometheus-node-exporter
     regexp: '^ARGS='
-    line: 'ARGS="--web.listen-address={{ k2_monitoring_bind_address }}:9100 --collector.textfile.directory=/var/lib/k2-hardware-metrics"'
+    line: 'ARGS="{{ hardware_monitoring_exporter_args }}"'
     create: true
     mode: "0644"
-  register: hardware_monitoring_args
+
+- name: Create the node exporter drop-in directory
+  file:
+    path: /etc/systemd/system/prometheus-node-exporter.service.d
+    state: directory
+    mode: "0755"
+
+- name: Keep retrying when the management address arrives late
+  copy:
+    src: management-address.conf
+    dest: /etc/systemd/system/prometheus-node-exporter.service.d/management-address.conf
+    mode: "0644"
 
 - name: Install the hardware collector
   copy:
@@ -55,22 +66,46 @@
   loop:
     - k2-hardware-metrics@.service
     - k2-hardware-metrics@.timer
-  register: hardware_monitoring_units
+
+# Always reload and inspect the process. A previous play may have stopped
+# after writing the unit files or ARGS and before applying them.
+- name: Reload systemd and enable the unprivileged exporter
+  systemd_service:
+    name: prometheus-node-exporter.service
+    enabled: true
+    daemon_reload: true
+  register: hardware_monitoring_exporter
+  when: not ansible_check_mode
+
+- name: Read the running exporter's arguments
+  shell: tr '\0' '\n' < /proc/{{ hardware_monitoring_exporter.status.MainPID }}/cmdline
+  register: hardware_monitoring_process
+  changed_when: false
+  when: not ansible_check_mode and hardware_monitoring_exporter.status.MainPID | default(0) | int > 0
+
+- name: Start node exporter with the management listener
+  systemd_service:
+    name: prometheus-node-exporter.service
+    state: "{{ hardware_monitoring_exporter_state }}"
+  when: not ansible_check_mode
 
 - name: Enable hardware collection
   systemd_service:
     name: "k2-hardware-metrics@{{ item }}.timer"
-    daemon_reload: "{{ hardware_monitoring_units.changed }}"
     enabled: true
-    state: "{{ 'restarted' if hardware_monitoring_units.changed else 'started' }}"
+    state: started
   loop: [aer, ipmi]
   when: not ansible_check_mode
 
-- name: Enable the unprivileged exporter
-  systemd_service:
-    name: prometheus-node-exporter.service
-    enabled: true
-    state: "{{ 'restarted' if hardware_monitoring_args.changed else 'started' }}"
+- name: Record the host time before testing collection
+  command: date +%s.%N
+  register: hardware_monitoring_start
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Run both collectors and wait for their results
+  command: systemctl start k2-hardware-metrics@aer.service k2-hardware-metrics@ipmi.service
+  changed_when: false
   when: not ansible_check_mode
 
 - name: Verify that node exporter serves both collectors on the management address
@@ -79,13 +114,7 @@
     use_proxy: false
     return_content: true
   register: hardware_scrape
-  until:
-    - hardware_scrape.status == 200
-    - "'node_textfile_scrape_error 0' in hardware_scrape.content"
-    - "'k2_hardware_temperature_celsius{' in hardware_scrape.content"
-    - "'k2_hardware_fan_rpm{' in hardware_scrape.content"
-    - "'k2_hardware_aer_errors_total{' in hardware_scrape.content"
-    - "'k2_hardware_bad_dllp_total{' in hardware_scrape.content"
+  until: hardware_monitoring_scrape_valid
   retries: 12
   delay: 5
   no_log: true

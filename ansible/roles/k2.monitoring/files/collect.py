@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from prometheus_client import CollectorRegistry, Counter, Gauge, disable_created_metrics, write_to_textfile
+from prometheus_client import CollectorRegistry, Counter, Gauge, write_to_textfile
 
 
 def sensors(registry, lines):
@@ -62,5 +62,4 @@ def publish(source, directory):
 
 
 if __name__ == "__main__":
-    disable_created_metrics()
     publish(sys.argv[1], Path(sys.argv[2]))

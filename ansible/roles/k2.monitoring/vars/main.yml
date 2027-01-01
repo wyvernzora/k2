@@ -1,0 +1,19 @@
+---
+hardware_monitoring_exporter_args: >-
+  --web.listen-address={{ k2_monitoring_bind_address }}:9100
+  --collector.textfile.directory=/var/lib/k2-hardware-metrics
+hardware_monitoring_exporter_state: >-
+  {{ 'restarted' if hardware_monitoring_process.stdout_lines is defined and
+     hardware_monitoring_process.stdout_lines[1:] != hardware_monitoring_exporter_args.split()
+     else 'started' }}
+hardware_monitoring_scrape_valid: >-
+  {{ hardware_scrape.status == 200 and
+     'node_textfile_scrape_error 0' in hardware_scrape.content and
+     'k2_hardware_temperature_celsius{' in hardware_scrape.content and
+     'k2_hardware_fan_rpm{' in hardware_scrape.content and
+     'k2_hardware_aer_errors_total{' in hardware_scrape.content and
+     'k2_hardware_bad_dllp_total{' in hardware_scrape.content and
+     hardware_scrape.content | regex_findall('(?m)^k2_hardware_last_success_seconds\{source="aer"\} (.+)$')
+       | first | default(0) | float >= hardware_monitoring_start.stdout | float and
+     hardware_scrape.content | regex_findall('(?m)^k2_hardware_last_success_seconds\{source="ipmi"\} (.+)$')
+       | first | default(0) | float >= hardware_monitoring_start.stdout | float }}

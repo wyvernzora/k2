@@ -5,6 +5,7 @@ Description=Collect host %i metrics for node exporter
 Type=oneshot
 ExecStart=/usr/local/sbin/k2-hardware-metrics %i /var/lib/k2-hardware-metrics
 Environment=LC_ALL=C
+Environment=PROMETHEUS_DISABLE_CREATED_SERIES=true
 TimeoutStartSec=45s
 UMask=0022
 NoNewPrivileges=yes
