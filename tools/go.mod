@@ -10,7 +10,7 @@ require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/gonvenience/ytbx v1.5.0
 	github.com/google/go-containerregistry v0.22.1
-	github.com/homeport/dyff v1.13.1
+	github.com/homeport/dyff v1.14.0
 	github.com/pkg/sftp v1.13.13
 	golang.org/x/crypto v0.62.0
 	golang.org/x/term v0.49.0
