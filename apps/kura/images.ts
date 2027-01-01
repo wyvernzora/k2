@@ -3,8 +3,8 @@ import { oci } from "@k2/cdk-lib";
 // One deployment tuple: after Kura's publish workflow succeeds, replace all
 // four main digests together and run `earthly +kura-image-suite` before commit.
 export const KURA_IMAGES = {
-  libraryManager: oci`ghcr.io/wyvernzora/kura/library-manager:main@sha256:04d8ceea9a17856921184aa6ee192adae17a57654e0a56e598c89781f7f1356b`,
-  gateway: oci`ghcr.io/wyvernzora/kura/gateway:main@sha256:29646c702b6368c091bd0066c918d4d1df0432d6c8bfc3bffb14a2d960c656f4`,
-  releaseIndexer: oci`ghcr.io/wyvernzora/kura/release-indexer:main@sha256:e25f3bca97a0dafb75454bc7566b887d5c7b671ec6766a558ec139b998d08214`,
-  n8nNodes: oci`ghcr.io/wyvernzora/kura/n8n-nodes:main@sha256:a907e7e5970732e0699175fdf611adbf151c87cd2be705695491c810c833e984`,
+  libraryManager: oci`ghcr.io/wyvernzora/kura/library-manager:main@sha256:e243fe3e0b652c1e5f318dddd093b3b8809ebc01ecf165bd95fb431a7cf97dee`,
+  gateway: oci`ghcr.io/wyvernzora/kura/gateway:main@sha256:d65d4f2817eaeddfcc66dfbcf55eae57df169d088bc01697186c98e72bdd9a4f`,
+  releaseIndexer: oci`ghcr.io/wyvernzora/kura/release-indexer:main@sha256:b983eee3c56a0189e38fd30113e8fcf100d0ce00443c9e7ffbed14657150a719`,
+  n8nNodes: oci`ghcr.io/wyvernzora/kura/n8n-nodes:main@sha256:fbf7e268cbd635cefd1320b9078b5d032907027d5cbc2fd80eacc4fb642f3e18`,
 };
