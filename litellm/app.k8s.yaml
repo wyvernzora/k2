@@ -1,0 +1,568 @@
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyGroup
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: egress
+  name: litellm-egress
+spec:
+  replicas: 2
+  tags:
+    - tag:litellm-egress
+  type: egress
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    tailscale.com/proxy-group: litellm-egress
+    tailscale.com/tailnet-fqdn: gx10-3859.tail2100b.ts.net
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: egress
+  name: gx10
+  namespace: litellm
+spec:
+  externalName: pending.invalid
+  ports:
+    - name: gemma
+      port: 8000
+      protocol: TCP
+    - name: qwen
+      port: 8001
+      protocol: TCP
+  type: ExternalName
+---
+apiVersion: cnpg.wyvernzora.io/v1alpha1
+kind: DatabaseClaim
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: gateway
+  name: litellm
+  namespace: litellm
+spec:
+  clusterRef:
+    name: nexus
+    namespace: postgresql
+  databaseName: litellm
+  deletionPolicy: Retain
+  schemas:
+    - public
+---
+apiVersion: cnpg.wyvernzora.io/v1alpha1
+kind: RoleClaim
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: gateway
+  name: litellm
+  namespace: litellm
+spec:
+  access: Owner
+  databaseClaimRef:
+    name: litellm
+  roleName: litellm
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: gateway
+  name: litellm
+  namespace: litellm
+spec:
+  minReadySeconds: 0
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: litellm
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/config: 880110bf05532869d1d96db6c7a53743cf83674988a56175e48702ec650f36e8
+      labels:
+        app.kubernetes.io/name: litellm
+        cdk8s.io/metadata.addr: gateway-deployment-c8789cb4
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
+      automountServiceAccountToken: false
+      containers:
+        - args:
+            - --config
+            - /etc/litellm/config.yaml
+            - --host
+            - 0.0.0.0
+            - --port
+            - "4000"
+            - --prometheus_metrics_port
+            - "9090"
+          env:
+            - name: LITELLM_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: master_key
+                  name: litellm-keys
+            - name: LITELLM_SALT_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: salt_key
+                  name: litellm-keys
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  key: uri
+                  name: litellm-credentials
+            - name: PROXY_BASE_URL
+              value: https://llm.wyvernzora.io
+            - name: LITELLM_LOCAL_MODEL_COST_MAP
+              value: "True"
+            - name: PROMETHEUS_MULTIPROC_DIR
+              value: /tmp/litellm_metrics
+            - name: HOME
+              value: /tmp
+          image: docker.litellm.ai/berriai/litellm-database:main-stable@sha256:d8cd8c5b8bde7e3959b22f5adbd5492d5a12be143173ebb1c7a4f30d07028005
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health/liveliness
+              port: 4000
+              scheme: HTTP
+            timeoutSeconds: 5
+          name: litellm
+          ports:
+            - containerPort: 4000
+              name: http
+            - containerPort: 9090
+              name: metrics
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health/readiness
+              port: 4000
+              scheme: HTTP
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: "2"
+              memory: 2048Mi
+            requests:
+              cpu: 250m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            privileged: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: true
+          startupProbe:
+            failureThreshold: 60
+            httpGet:
+              path: /health/liveliness
+              port: 4000
+              scheme: HTTP
+            periodSeconds: 5
+          volumeMounts:
+            - mountPath: /tmp/litellm_metrics
+              name: metrics
+            - mountPath: /etc/litellm
+              name: configmap-litellm
+              readOnly: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: false
+      hostNetwork: false
+      restartPolicy: Always
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: Always
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      setHostnameAsFQDN: false
+      shareProcessNamespace: false
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - emptyDir:
+            sizeLimit: 64Mi
+          name: metrics
+        - configMap:
+            name: litellm
+          name: configmap-litellm
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: gateway
+  name: litellm
+  namespace: litellm
+data:
+  config.yaml: |
+    model_list:
+      - model_name: local-deep
+        litellm_params:
+          model: openai/qwen4
+          api_base: http://gx10:8001/v1
+          api_key: unused
+          timeout: 1800
+        model_info:
+          mode: chat
+          max_tokens: 262144
+          supports_function_calling: true
+      - model_name: local-fast
+        litellm_params:
+          model: openai/gemma-4
+          api_base: http://gx10:8000/v1
+          api_key: unused
+          timeout: 1800
+        model_info:
+          mode: chat
+          max_tokens: 32768
+          supports_function_calling: true
+    general_settings:
+      master_key: os.environ/LITELLM_MASTER_KEY
+      database_url: os.environ/DATABASE_URL
+      store_model_in_db: false
+      store_prompts_in_spend_logs: false
+    litellm_settings:
+      callbacks:
+        - prometheus
+      require_auth_for_metrics_endpoint: true
+      turn_off_message_logging: true
+      request_timeout: 1800
+    router_settings:
+      num_retries: 0
+      fallbacks: []
+immutable: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: gateway
+  name: litellm
+  namespace: litellm
+spec:
+  externalIPs: []
+  ports:
+    - name: http
+      port: 4000
+      targetPort: 4000
+  selector:
+    app.kubernetes.io/name: litellm
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    ingress.pomerium.io/policy: |
+      - allow:
+          and:
+            - authenticated_user: true
+    ingress.pomerium.io/preserve_host_header: "true"
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: gateway
+  name: litellm-admin
+  namespace: litellm
+spec:
+  ingressClassName: pomerium
+  rules:
+    - host: llm.wyvernzora.io
+      http:
+        paths:
+          - backend:
+              service:
+                name: litellm
+                port:
+                  name: http
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - llm.wyvernzora.io
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    ingress.pomerium.io/idle_timeout: 31m
+    ingress.pomerium.io/policy: |
+      - allow:
+          and:
+            - source_ip:
+                - 10.4.0.0/16
+                - 10.8.0.0/16
+                - 10.10.0.0/16
+    ingress.pomerium.io/preserve_host_header: "true"
+    ingress.pomerium.io/timeout: 31m
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: gateway
+  name: litellm-api
+  namespace: litellm
+spec:
+  ingressClassName: pomerium
+  rules:
+    - host: llm.wyvernzora.io
+      http:
+        paths:
+          - backend:
+              service:
+                name: litellm
+                port:
+                  name: http
+            path: /v1
+            pathType: Prefix
+  tls:
+    - hosts:
+        - llm.wyvernzora.io
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: network-policy
+  name: namespace-boundary
+  namespace: litellm
+spec:
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: litellm
+    - toEntities:
+        - kube-apiserver
+    - toEndpoints:
+        - matchLabels:
+            k8s-app: kube-dns
+            k8s:io.kubernetes.pod.namespace: kube-system
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: litellm
+    - fromEntities:
+        - kube-apiserver
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: network-policy
+  name: pomerium-litellm-pomerium-to-litellm
+specs:
+  - description: pomerium to litellm
+    egress:
+      - toEndpoints:
+          - matchLabels:
+              app.kubernetes.io/name: litellm
+              k8s:io.kubernetes.pod.namespace: litellm
+        toPorts:
+          - ports:
+              - port: "4000"
+                protocol: TCP
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/component: proxy
+        app.kubernetes.io/name: pomerium
+        k8s:io.kubernetes.pod.namespace: pomerium
+  - description: pomerium to litellm
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/name: litellm
+        k8s:io.kubernetes.pod.namespace: litellm
+    ingress:
+      - fromEndpoints:
+          - matchLabels:
+              app.kubernetes.io/component: proxy
+              app.kubernetes.io/name: pomerium
+              k8s:io.kubernetes.pod.namespace: pomerium
+        toPorts:
+          - ports:
+              - port: "4000"
+                protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: network-policy
+  name: litellm-postgresql-litellm-to-nexus
+specs:
+  - description: litellm to nexus-postgresql
+    egress:
+      - toEndpoints:
+          - matchLabels:
+              cnpg.io/cluster: nexus
+              k8s:io.kubernetes.pod.namespace: postgresql
+        toPorts:
+          - ports:
+              - port: "5432"
+                protocol: TCP
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/name: litellm
+        k8s:io.kubernetes.pod.namespace: litellm
+  - description: litellm to nexus-postgresql
+    endpointSelector:
+      matchLabels:
+        cnpg.io/cluster: nexus
+        k8s:io.kubernetes.pod.namespace: postgresql
+    ingress:
+      - fromEndpoints:
+          - matchLabels:
+              app.kubernetes.io/name: litellm
+              k8s:io.kubernetes.pod.namespace: litellm
+        toPorts:
+          - ports:
+              - port: "5432"
+                protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: network-policy
+  name: litellm-tailscale-litellm-to-gx10
+specs:
+  - description: litellm to litellm-egress
+    egress:
+      - toEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: tailscale
+              tailscale.com/managed: "true"
+              tailscale.com/parent-resource: litellm-egress
+              tailscale.com/parent-resource-type: proxygroup
+        toPorts:
+          - ports:
+              - endPort: 29999
+                port: "10000"
+                protocol: TCP
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/name: litellm
+        k8s:io.kubernetes.pod.namespace: litellm
+  - description: litellm to litellm-egress
+    endpointSelector:
+      matchLabels:
+        k8s:io.kubernetes.pod.namespace: tailscale
+        tailscale.com/managed: "true"
+        tailscale.com/parent-resource: litellm-egress
+        tailscale.com/parent-resource-type: proxygroup
+    ingress:
+      - fromEndpoints:
+          - matchLabels:
+              app.kubernetes.io/name: litellm
+              k8s:io.kubernetes.pod.namespace: litellm
+        toPorts:
+          - ports:
+              - endPort: 29999
+                port: "10000"
+                protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: network-policy
+  name: tailscale-proxy-drain
+specs:
+  - endpointSelector:
+      matchLabels:
+        k8s:io.kubernetes.pod.namespace: tailscale
+        tailscale.com/managed: "true"
+        tailscale.com/parent-resource: litellm-egress
+        tailscale.com/parent-resource-type: proxygroup
+    ingress:
+      - fromEntities:
+          - host
+        toPorts:
+          - ports:
+              - port: "9002"
+                protocol: TCP
+      - fromEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: tailscale
+              tailscale.com/managed: "true"
+              tailscale.com/parent-resource: litellm-egress
+              tailscale.com/parent-resource-type: proxygroup
+        toPorts:
+          - ports:
+              - port: "9002"
+                protocol: TCP
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: network-policy
+  name: litellm-metrics
+  namespace: litellm
+spec:
+  namespaceSelector:
+    matchNames:
+      - litellm
+  podMetricsEndpoints:
+    - path: /metrics/
+      portNumber: 9090
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: litellm
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: litellm
+    k2.wyvernzora.io/component: network-policy
+  name: litellm-litellm-metrics-ingress
+specs:
+  - endpointSelector:
+      matchLabels:
+        app.kubernetes.io/name: litellm
+        k8s:io.kubernetes.pod.namespace: litellm
+    ingress:
+      - fromEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: litellm
+      - fromEndpoints:
+          - matchLabels:
+              app.kubernetes.io/name: prometheus
+              k8s:io.kubernetes.pod.namespace: prometheus
+              operator.prometheus.io/name: prometheus-kube-prometheus-prometheus
+        toPorts:
+          - ports:
+              - port: "9090"
+                protocol: TCP
