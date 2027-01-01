@@ -1,0 +1,23 @@
+VERSION 0.8
+
+hardware-fixture:
+    FROM ../../build+image
+    COPY ../../+k8s-manifests/deploy/prometheus/app.k8s.yaml ./manifest.yaml
+    RUN yq -e 'select(.metadata.name == "host-hardware-alerts") | .spec' manifest.yaml > alerts.yaml
+    RUN yq -er 'select(.metadata.name == "k2-grafana-dashboard-k2-hardware-shuna") | .data."k2-hardware-shuna.json"' manifest.yaml > board.json
+    RUN jq -e '{groups: [{name: "status", rules: [.panels[] | select(.type == "stat") | {record: ("panel_" + (.id|tostring)), expr: .targets[0].expr}]}]}' board.json > status.yaml
+
+promtool:
+    FROM +hardware-fixture
+    ARG IMAGE=$(yq -er 'select(.kind == "Prometheus") | .spec.image' manifest.yaml)
+    FROM $IMAGE
+    SAVE ARTIFACT /bin/promtool
+
+hardware-test:
+    FROM +hardware-fixture
+    COPY +promtool/promtool ./
+    COPY tests/hardware.yaml ./
+    RUN ./promtool test rules hardware.yaml
+    RUN jq -e '[.panels[] | select(.type == "stat") | .targets[]] | length == 4 and all(.instant and .range == false)' board.json
+    RUN jq -e '.panels[] | select(.title == "CPU busy") | .targets[0].expr | contains("k2_hardware_cpu_seconds_total{")' board.json
+    RUN yq -e 'select(.kind == "ScrapeConfig" and .metadata.name == "host-hardware") | .spec.metricRelabelings[] | select(.sourceLabels[0] == "__name__" and .regex == "node_cpu_seconds_total" and .targetLabel == "__name__" and .replacement == "k2_hardware_cpu_seconds_total")' manifest.yaml

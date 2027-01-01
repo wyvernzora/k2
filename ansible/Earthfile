@@ -25,3 +25,17 @@ syntax-check:
     RUN mkdir -p /ansible/inventory && cp hosts.example.yaml /ansible/inventory/hosts.yaml
     RUN ansible-playbook -i /ansible/inventory --syntax-check playbooks/pve-bootstrap.yml
     RUN ansible-playbook -i /ansible/inventory --syntax-check playbooks/pve-oidc.yml
+    RUN ansible-playbook -i /ansible/inventory --syntax-check playbooks/hardware-monitoring.yml
+
+monitoring-enrollment-test:
+    FROM +image
+    RUN ansible-playbook -i localhost, -c local roles/k2.monitoring/tests/enrollment.yml
+
+monitoring-test:
+    BUILD +monitoring-enrollment-test
+    FROM debian:trixie-slim
+    RUN apt-get update && apt-get install -y --no-install-recommends python3-prometheus-client
+    WORKDIR /test
+    COPY roles/k2.monitoring/tests/test_collect.py ./
+    COPY roles/k2.monitoring/files/collect.py ./
+    RUN python3 -m unittest -v

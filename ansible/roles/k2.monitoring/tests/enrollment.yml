@@ -1,0 +1,38 @@
+---
+- hosts: localhost
+  gather_facts: false
+  vars_files: [../vars/main.yml]
+  vars:
+    k2_monitoring_bind_address: 192.0.2.127
+    hardware_monitoring_start: { stdout: "1700000000.5" }
+  tasks:
+    - name: Reconcile the actual process even after an interrupted ARGS update
+      vars:
+        hardware_monitoring_process:
+          stdout_lines: "{{ ['/usr/bin/prometheus-node-exporter'] + item.args }}"
+      assert:
+        that: hardware_monitoring_exporter_state == item.state
+      loop:
+        - args: ["--web.listen-address=:9100"]
+          state: restarted
+        - args: ["--web.listen-address=192.0.2.127:9100", "--collector.textfile.directory=/var/lib/k2-hardware-metrics"]
+          state: started
+
+    - name: Require both sources to publish after enrollment starts
+      vars:
+        hardware_scrape:
+          status: 200
+          content: |
+            node_textfile_scrape_error 0
+            k2_hardware_temperature_celsius{sensor="CPU Temp"} 49
+            k2_hardware_fan_rpm{sensor="FAN5"} 1900
+            k2_hardware_aer_errors_total{bdf="0000:40:01.3",error_class="fatal"} 0
+            k2_hardware_bad_dllp_total{bdf="0000:40:01.3"} 862
+            k2_hardware_last_success_seconds{source="ipmi"} {{ item.ipmi }}
+            k2_hardware_last_success_seconds{source="aer"} {{ item.aer }}
+      assert:
+        that: hardware_monitoring_scrape_valid == item.valid
+      loop:
+        - { ipmi: "1.700000001e+09", aer: "1700000000.1", valid: false }
+        - { ipmi: "1700000000.1", aer: "1.700000001e+09", valid: false }
+        - { ipmi: "1.700000001e+09", aer: "1.700000002e+09", valid: true }

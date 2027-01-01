@@ -8,7 +8,9 @@ import {
   type PrometheusRuleProps,
   PrometheusRuleSpecGroupsRulesExpr as RuleExpr,
 } from "../../crds/monitoring.coreos.com.js";
+import { hardwareCpuMetric, hardwareHosts, type HardwareHost } from "../prometheus/hardware.js";
 
+import { HardwareAlerts } from "./hardware-alerts.js";
 import { StorageAlerts } from "./storage-alerts.js";
 
 export const DASHBOARD_FOLDER_ANNOTATION = "k8s-sidecar-target-directory";
@@ -43,6 +45,7 @@ export class GrafanaDashboards extends Construct {
     }
 
     new PrometheusRule(this, "storage-zvol-pvc-recording-rules", storageZvolPvcRecordingRules());
+    new HardwareAlerts(this, "host-hardware-alerts");
     new StorageAlerts(this, "storage-appliance-alerts");
   }
 }
@@ -116,6 +119,7 @@ function dashboards(): DashboardSpec[] {
     kuraSuiteDashboard(),
     storageApplianceDashboard(),
     fleetDashboard(),
+    ...hardwareHosts.map(hardwareDashboard),
     dashboard("k2-dns", "Networking", "K2 / DNS", [
       stat(1, "DNS queries / sec", "sum(rate(blocky_query_total[$__rate_interval]))", 0, 0, "ops"),
       stat(2, "DNS errors / sec", "sum(rate(blocky_error_total[$__rate_interval]))", 6, 0, "ops"),
@@ -294,6 +298,117 @@ function fleetDashboard(): DashboardSpec {
     uid: "k2-fleet",
     folder: "Infrastructure",
     definition: JSON.parse(readFileSync(new URL("./fleet.json", import.meta.url), "utf8")) as Record<string, unknown>,
+  };
+}
+
+function hardwareDashboard(host: HardwareHost): DashboardSpec {
+  const target = `job="host-hardware",instance="${host.name}"`;
+  const nic = `${target},device="${host.uplink}"`;
+  const up = `up{${target}}`;
+  const online = ` and on(instance) (${up} == 1)`;
+  const bad = `k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}`;
+  const age = `time() - k2_hardware_last_success_seconds{${target},source=~"ipmi|aer"}`;
+  const fresh = (source: string) =>
+    ` and on(instance) (time() - k2_hardware_last_success_seconds{${target},source="${source}"} < 180)`;
+  const ipmi = fresh("ipmi");
+  const aer = fresh("aer");
+  const board = dashboard(`k2-hardware-${host.name}`, "Infrastructure", `K2 / Hardware / ${host.name}`, [
+    currentStat(1, "Exporter up", up, 0),
+    currentStat(2, "Oldest collection", `max((${age})${ipmi}${aer}${online})`, 6, "s"),
+    currentStat(3, `${host.uplink} link up`, `node_network_up{${nic}}${online}`, 12),
+    currentStat(4, "BadDLLP · uplink root · 24h", `increase(${bad}[24h]) and ${bad}${aer}${online}`, 18),
+    timeSeries(
+      5,
+      "BMC temperatures",
+      [{ expr: `k2_hardware_temperature_celsius{${target}}${ipmi}`, legendFormat: "{{sensor}}" }],
+      0,
+      4,
+      "celsius",
+    ),
+    timeSeries(
+      6,
+      "Fans",
+      [{ expr: `k2_hardware_fan_rpm{${target}}${ipmi}`, legendFormat: "{{sensor}}" }],
+      0,
+      12,
+      "rpm",
+    ),
+    timeSeries(
+      7,
+      "Hardware sensors",
+      [{ expr: `node_hwmon_temp_celsius{${target}}`, legendFormat: "{{chip}} · {{sensor}}" }],
+      0,
+      20,
+      "celsius",
+    ),
+    timeSeries(
+      8,
+      "PCIe errors · 5 min increase",
+      [
+        {
+          expr: `sum by (instance, error_class) (increase(k2_hardware_aer_errors_total{${target}}[5m]))${aer}`,
+          legendFormat: "{{error_class}}",
+        },
+        {
+          expr: `increase(${bad}[5m])${aer}`,
+          legendFormat: "BadDLLP · {{bdf}}",
+        },
+      ],
+      0,
+      28,
+    ),
+    timeSeries(
+      9,
+      `${host.uplink} traffic`,
+      [
+        { expr: `rate(node_network_receive_bytes_total{${nic}}[$__rate_interval]) * 8`, legendFormat: "RX" },
+        { expr: `rate(node_network_transmit_bytes_total{${nic}}[$__rate_interval]) * 8`, legendFormat: "TX" },
+      ],
+      0,
+      36,
+      "bps",
+    ),
+    timeSeries(
+      10,
+      "CPU busy",
+      [
+        {
+          expr: `100 * (1 - avg(rate(${hardwareCpuMetric}{${target},mode="idle"}[$__rate_interval])))`,
+          legendFormat: "CPU",
+        },
+      ],
+      0,
+      44,
+      "percent",
+    ),
+    timeSeries(
+      11,
+      `${host.uplink} receive drops and errors · 5 min increase`,
+      [
+        { expr: `increase(node_network_receive_drop_total{${nic}}[5m])`, legendFormat: "Dropped" },
+        { expr: `increase(node_network_receive_errs_total{${nic}}[5m])`, legendFormat: "Errors" },
+      ],
+      0,
+      52,
+    ),
+  ]);
+  board.definition.time = { from: "now-24h", to: "now" };
+  board.definition.graphTooltip = 1;
+  return board;
+}
+
+// A range query would keep displaying the last reading after a sensor disappears.
+function currentStat(id: number, title: string, expr: string, x: number, unit = "short") {
+  const base = stat(id, title, expr, x, 0, unit);
+  return {
+    ...base,
+    fieldConfig: { defaults: { unit, noValue: "Unknown" }, overrides: [] },
+    options: {
+      ...base.options,
+      graphMode: "none",
+      reduceOptions: { calcs: ["last"], fields: "", values: false },
+    },
+    targets: base.targets.map(target => ({ ...target, instant: true, range: false })),
   };
 }
 

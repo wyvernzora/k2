@@ -1,0 +1,12 @@
+# Exposes hardware metrics on selected Linux hosts
+---
+- hosts: all
+  become: true
+  pre_tasks:
+    - name: Require an explicit host selection for monitoring
+      assert:
+        that: ansible_limit is defined and ansible_limit | length > 0
+        fail_msg: "Select the intended hosts with --limit."
+  roles:
+    - role: k2.monitoring
+      k2_monitoring_bind_address: "{{ k2_monitoring_address | default(k2_pve_management_address) }}"
