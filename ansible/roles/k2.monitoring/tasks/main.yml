@@ -1,0 +1,92 @@
+---
+- name: Check for TrueNAS middleware
+  stat:
+    path: /usr/bin/midclt
+  register: hardware_monitoring_midclt
+
+- name: Require an apt-managed systemd host and a local management IPv4 address
+  assert:
+    that:
+      - not hardware_monitoring_midclt.stat.exists
+      - ansible_facts.distribution in ['Debian', 'Ubuntu']
+      - ansible_facts.service_mgr == 'systemd'
+      - k2_monitoring_bind_address in ansible_facts.all_ipv4_addresses
+
+- name: Install node exporter without starting the wildcard listener or extra collectors
+  apt:
+    name:
+      - prometheus-node-exporter
+      - python3-prometheus-client
+      - ipmitool
+    install_recommends: false
+    policy_rc_d: 101
+    state: present
+
+- name: Create the root-owned textfile directory
+  file:
+    path: /var/lib/k2-hardware-metrics
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Bind node exporter to the management address
+  lineinfile:
+    path: /etc/default/prometheus-node-exporter
+    regexp: '^ARGS='
+    line: 'ARGS="--web.listen-address={{ k2_monitoring_bind_address }}:9100 --collector.textfile.directory=/var/lib/k2-hardware-metrics"'
+    create: true
+    mode: "0644"
+  register: hardware_monitoring_args
+
+- name: Install the hardware collector
+  copy:
+    src: collect.py
+    dest: /usr/local/sbin/k2-hardware-metrics
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install independent timers for PCIe and IPMI
+  copy:
+    src: "{{ item }}"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: "0644"
+  loop:
+    - k2-hardware-metrics@.service
+    - k2-hardware-metrics@.timer
+  register: hardware_monitoring_units
+
+- name: Enable hardware collection
+  systemd_service:
+    name: "k2-hardware-metrics@{{ item }}.timer"
+    daemon_reload: "{{ hardware_monitoring_units.changed }}"
+    enabled: true
+    state: "{{ 'restarted' if hardware_monitoring_units.changed else 'started' }}"
+  loop: [aer, ipmi]
+  when: not ansible_check_mode
+
+- name: Enable the unprivileged exporter
+  systemd_service:
+    name: prometheus-node-exporter.service
+    enabled: true
+    state: "{{ 'restarted' if hardware_monitoring_args.changed else 'started' }}"
+  when: not ansible_check_mode
+
+- name: Verify that node exporter serves both collectors on the management address
+  uri:
+    url: "http://{{ k2_monitoring_bind_address }}:9100/metrics"
+    use_proxy: false
+    return_content: true
+  register: hardware_scrape
+  until:
+    - hardware_scrape.status == 200
+    - "'node_textfile_scrape_error 0' in hardware_scrape.content"
+    - "'k2_hardware_temperature_celsius{' in hardware_scrape.content"
+    - "'k2_hardware_fan_rpm{' in hardware_scrape.content"
+    - "'k2_hardware_aer_errors_total{' in hardware_scrape.content"
+    - "'k2_hardware_bad_dllp_total{' in hardware_scrape.content"
+  retries: 12
+  delay: 5
+  no_log: true
+  when: not ansible_check_mode

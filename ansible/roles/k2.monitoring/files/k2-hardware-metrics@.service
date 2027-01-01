@@ -1,0 +1,15 @@
+[Unit]
+Description=Collect host %i metrics for node exporter
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/k2-hardware-metrics %i /var/lib/k2-hardware-metrics
+Environment=LC_ALL=C
+TimeoutStartSec=45s
+UMask=0022
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/k2-hardware-metrics
+RestrictAddressFamilies=AF_UNIX

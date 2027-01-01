@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh host %i metrics every minute
+
+[Timer]
+OnActiveSec=1s
+OnUnitActiveSec=1min
+AccuracySec=2s
+
+[Install]
+WantedBy=timers.target
