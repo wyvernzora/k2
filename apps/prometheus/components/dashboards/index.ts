@@ -8,7 +8,7 @@ import {
   type PrometheusRuleProps,
   PrometheusRuleSpecGroupsRulesExpr as RuleExpr,
 } from "../../crds/monitoring.coreos.com.js";
-import { hardwareHosts, type HardwareHost } from "../prometheus/hardware.js";
+import { hardwareCpuMetric, hardwareHosts, type HardwareHost } from "../prometheus/hardware.js";
 
 import { HardwareAlerts } from "./hardware-alerts.js";
 import { StorageAlerts } from "./storage-alerts.js";
@@ -304,22 +304,19 @@ function fleetDashboard(): DashboardSpec {
 function hardwareDashboard(host: HardwareHost): DashboardSpec {
   const target = `job="host-hardware",instance="${host.name}"`;
   const nic = `${target},device="${host.uplink}"`;
-  const age = `time() - k2_hardware_last_success_seconds{${target}}`;
+  const up = `up{${target}}`;
+  const online = ` and on(instance) (${up} == 1)`;
+  const bad = `k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}`;
+  const age = `time() - k2_hardware_last_success_seconds{${target},source=~"ipmi|aer"}`;
   const fresh = (source: string) =>
     ` and on(instance) (time() - k2_hardware_last_success_seconds{${target},source="${source}"} < 180)`;
   const ipmi = fresh("ipmi");
   const aer = fresh("aer");
   const board = dashboard(`k2-hardware-${host.name}`, "Infrastructure", `K2 / Hardware / ${host.name}`, [
-    stat(1, "Exporter up", `up{${target}}`, 0, 0),
-    stat(2, "Oldest collection", `max(${age})`, 6, 0, "s"),
-    stat(3, `${host.uplink} link up`, `node_network_up{${nic}}`, 12, 0),
-    stat(
-      4,
-      "BadDLLP · uplink root · 24h",
-      `increase(k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}[24h])${aer}`,
-      18,
-      0,
-    ),
+    currentStat(1, "Exporter up", up, 0),
+    currentStat(2, "Oldest collection", `max((${age})${ipmi}${aer}${online})`, 6, "s"),
+    currentStat(3, `${host.uplink} link up`, `node_network_up{${nic}}${online}`, 12),
+    currentStat(4, "BadDLLP · uplink root · 24h", `increase(${bad}[24h]) and ${bad}${aer}${online}`, 18),
     timeSeries(
       5,
       "BMC temperatures",
@@ -353,7 +350,7 @@ function hardwareDashboard(host: HardwareHost): DashboardSpec {
           legendFormat: "{{error_class}}",
         },
         {
-          expr: `increase(k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}[5m])${aer}`,
+          expr: `increase(${bad}[5m])${aer}`,
           legendFormat: "BadDLLP · {{bdf}}",
         },
       ],
@@ -376,7 +373,7 @@ function hardwareDashboard(host: HardwareHost): DashboardSpec {
       "CPU busy",
       [
         {
-          expr: `100 * (1 - avg(rate(node_cpu_seconds_total{${target},mode="idle"}[$__rate_interval])))`,
+          expr: `100 * (1 - avg(rate(${hardwareCpuMetric}{${target},mode="idle"}[$__rate_interval])))`,
           legendFormat: "CPU",
         },
       ],
@@ -398,6 +395,21 @@ function hardwareDashboard(host: HardwareHost): DashboardSpec {
   board.definition.time = { from: "now-24h", to: "now" };
   board.definition.graphTooltip = 1;
   return board;
+}
+
+// A range query would keep displaying the last reading after a sensor disappears.
+function currentStat(id: number, title: string, expr: string, x: number, unit = "short") {
+  const base = stat(id, title, expr, x, 0, unit);
+  return {
+    ...base,
+    fieldConfig: { defaults: { unit, noValue: "Unknown" }, overrides: [] },
+    options: {
+      ...base.options,
+      graphMode: "none",
+      reduceOptions: { calcs: ["last"], fields: "", values: false },
+    },
+    targets: base.targets.map(target => ({ ...target, instant: true, range: false })),
+  };
 }
 
 function storageApplianceDashboard(): DashboardSpec {

@@ -1,0 +1,48 @@
+rule_files: [alerts.yaml, status.yaml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="host-hardware",instance="shuna"}'
+        values: '1+0x20'
+      - series: 'k2_hardware_last_success_seconds{job="host-hardware",instance="shuna",source="aer"}'
+        values: '0+60x20'
+      - series: 'k2_hardware_last_success_seconds{job="host-hardware",instance="shuna",source="ipmi"}'
+        values: '0 60 90 90 90 90 90 90 stale'
+      - series: 'k2_hardware_fan_rpm{job="host-hardware",instance="shuna",sensor="FAN5"}'
+        values: '0+0x20'
+      - series: 'k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",bdf="0000:40:01.3",error_class="fatal"}'
+        values: '1 2+0x11 0+0x7'
+      - series: 'k2_hardware_aer_errors_total{job="host-hardware",instance="shuna",bdf="0000:41:00.0",error_class="nonfatal"}'
+        values: '0 stale _x13 1+0x4'
+    promql_expr_test:
+      - expr: 'count(ALERTS{alertname="HardwareFanStopped",alertstate="firing"})'
+        eval_time: 2m
+        exp_samples: [{labels: '{}', value: 1}]
+      - expr: 'ALERTS{alertname="HardwareFanStopped"}'
+        eval_time: 6m
+        exp_samples: []
+      - expr: panel_2
+        eval_time: 2m
+        exp_samples: [{labels: 'panel_2{}', value: 30}]
+      - expr: panel_2
+        eval_time: 6m
+        exp_samples: []
+      - expr: panel_2
+        eval_time: 8m
+        exp_samples: []
+      - expr: 'count(ALERTS{alertname="HardwarePcieUncorrectableTotal",alertstate="firing",error_class="fatal"})'
+        eval_time: 0m
+        exp_samples: [{labels: '{}', value: 1}]
+      - expr: 'count(ALERTS{alertname=~"HardwarePcieUncorrectable.*",alertstate="firing",error_class="fatal"})'
+        eval_time: 2m
+        exp_samples: [{labels: '{}', value: 2}]
+      - expr: 'count(ALERTS{alertname="HardwarePcieUncorrectableTotal",alertstate="firing",error_class="fatal"})'
+        eval_time: 12m
+        exp_samples: [{labels: '{}', value: 1}]
+      - expr: 'ALERTS{alertname="HardwarePcieUncorrectableTotal",error_class="fatal"}'
+        eval_time: 14m
+        exp_samples: []
+      - expr: 'count(ALERTS{alertname="HardwarePcieUncorrectableTotal",alertstate="firing",error_class="nonfatal"})'
+        eval_time: 16m
+        exp_samples: [{labels: '{}', value: 1}]

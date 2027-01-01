@@ -17,6 +17,7 @@ export const hardwareHosts = [
 
 export type HardwareHost = (typeof hardwareHosts)[number];
 export const hardwarePort = 9100;
+export const hardwareCpuMetric = "k2_hardware_cpu_seconds_total";
 
 export function hardwareTargets(scope: IConstruct) {
   const records = ClusterContext.of(scope).config.dns.staticRecords;
@@ -33,6 +34,15 @@ export function hardwareScrapeConfig(scope: IConstruct): ScrapeConfigProps {
     spec: {
       jobName: "host-hardware",
       scrapeInterval: "30s",
+      // Cluster CPU recording rules select node_cpu_seconds_total across all jobs.
+      metricRelabelings: [
+        {
+          sourceLabels: ["__name__"],
+          regex: "node_cpu_seconds_total",
+          targetLabel: "__name__",
+          replacement: hardwareCpuMetric,
+        },
+      ],
       staticConfigs: hardwareTargets(scope).map(({ name, address }) => ({
         labels: { instance: name },
         targets: [`${address}:${hardwarePort}`],

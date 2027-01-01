@@ -18,6 +18,8 @@ function hardwareGroup(host: HardwareHost) {
   const temp = `k2_hardware_temperature_celsius{${target}}`;
   const limit = `k2_hardware_temperature_limit_celsius{${target}}`;
   const ipmi = `k2_hardware_last_success_seconds{${target},source="ipmi"}`;
+  const freshIpmi = `and on(instance) (time() - ${ipmi} < 180)`;
+  const uncorrectable = `k2_hardware_aer_errors_total{${target},error_class=~"nonfatal|fatal"}`;
   const aer = `k2_hardware_last_success_seconds{${target},source="aer"}`;
   const stale = `time() - k2_hardware_last_success_seconds{${target}} > 180`;
 
@@ -41,14 +43,14 @@ function hardwareGroup(host: HardwareHost) {
       ),
       alert(
         "HardwareTemperatureHigh",
-        `(${temp} >= ${limit}) and on(instance) (time() - ${ipmi} < 180)`,
+        `(${temp} >= ${limit}) ${freshIpmi}`,
         "1m",
         "warning",
         "{{ $labels.sensor }} reached its BMC upper threshold ({{ $value }} °C)",
       ),
       alert(
         "HardwareFanStopped",
-        `k2_hardware_fan_rpm{${target},sensor=~"${host.fans.join("|")}"} == 0`,
+        `(k2_hardware_fan_rpm{${target},sensor=~"${host.fans.join("|")}"} == 0) ${freshIpmi}`,
         "1m",
         "critical",
         "{{ $labels.sensor }} stopped",
@@ -69,10 +71,17 @@ function hardwareGroup(host: HardwareHost) {
       ),
       alert(
         "HardwarePcieUncorrectable",
-        `increase(k2_hardware_aer_errors_total{${target},error_class=~"nonfatal|fatal"}[10m]) > 0`,
+        `increase(${uncorrectable}[10m]) > 0`,
         "0m",
         "critical",
         "New {{ $labels.error_class }} PCIe errors on {{ $labels.bdf }}",
+      ),
+      alert(
+        "HardwarePcieUncorrectableTotal",
+        `${uncorrectable} > 0`,
+        "0m",
+        "warning",
+        "Last observed {{ $labels.error_class }} PCIe total on {{ $labels.bdf }} is {{ $value }}",
       ),
     ].map(rule => ({ ...rule, labels: { ...rule.labels, instance: host.name } })),
   };
