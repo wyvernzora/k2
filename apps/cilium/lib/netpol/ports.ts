@@ -21,6 +21,7 @@ export function clusterwideIngressPorts(portSpecs: PortSpec[]): IngressToPorts[]
       ports: portSpecs.map(port => ({
         protocol: CiliumClusterwideNetworkPolicySpecsIngressToPortsPortsProtocol[port.protocol],
         port: String(port.port),
+        endPort: port.endPort,
       })),
     },
   ];
@@ -32,6 +33,7 @@ export function clusterwideIngressDenyPorts(portSpecs: PortSpec[]): IngressDenyT
       ports: portSpecs.map(port => ({
         protocol: CiliumClusterwideNetworkPolicySpecsIngressDenyToPortsPortsProtocol[port.protocol],
         port: String(port.port),
+        endPort: port.endPort,
       })),
     },
   ];
@@ -43,6 +45,7 @@ export function clusterwideEgressPorts(portSpecs: PortSpec[], dnsRules?: FqdnMat
       ports: portSpecs.map(port => ({
         protocol: CiliumClusterwideNetworkPolicySpecsEgressToPortsPortsProtocol[port.protocol],
         port: String(port.port),
+        endPort: port.endPort,
       })),
       rules: dnsRules === undefined ? undefined : { dns: dnsRules.map(dnsRule) },
     },

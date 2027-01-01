@@ -14,6 +14,7 @@ export interface PolicyEndpointMatchExpression {
 export interface PortSpec {
   readonly protocol: "TCP" | "UDP";
   readonly port: number | string;
+  readonly endPort?: number;
 }
 
 export interface FqdnMatch {
