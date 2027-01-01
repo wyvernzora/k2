@@ -7,6 +7,7 @@ import { ScrapeConfig, type ScrapeConfigProps } from "../../crds/monitoring.core
 import { DASHBOARD_FOLDER_ANNOTATION, DASHBOARD_ROOT, GrafanaDashboards } from "../dashboards/index.js";
 
 import { GRAFANA_ADMIN_SECRET_NAME, GrafanaAdminSecret } from "./admin-secret.js";
+import { hardwareScrapeConfig } from "./hardware.js";
 
 const GRAFANA_HOST_PREFIX = "grafana";
 const GRAFANA_SERVICE_NAME = "prometheus-grafana";
@@ -20,6 +21,7 @@ export class Prometheus extends K2Chart {
     new GrafanaAdminSecret(this, "grafana-admin-secret");
     new GrafanaDashboards(this, "grafana-dashboards");
     new ScrapeConfig(this, "storage-appliance-scrape", storageApplianceScrapeConfig());
+    new ScrapeConfig(this, "host-hardware-scrape", hardwareScrapeConfig(this));
     HelmCharts.of(this).asChart(this, "prometheus", "kube-prometheus-stack", prometheusValues(grafanaHost));
     new AuthenticatedIngress(this, "grafana-ingress", {
       host: grafanaHost,

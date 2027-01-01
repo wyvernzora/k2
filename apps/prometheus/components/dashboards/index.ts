@@ -8,7 +8,9 @@ import {
   type PrometheusRuleProps,
   PrometheusRuleSpecGroupsRulesExpr as RuleExpr,
 } from "../../crds/monitoring.coreos.com.js";
+import { hardwareHosts, type HardwareHost } from "../prometheus/hardware.js";
 
+import { HardwareAlerts } from "./hardware-alerts.js";
 import { StorageAlerts } from "./storage-alerts.js";
 
 export const DASHBOARD_FOLDER_ANNOTATION = "k8s-sidecar-target-directory";
@@ -43,6 +45,7 @@ export class GrafanaDashboards extends Construct {
     }
 
     new PrometheusRule(this, "storage-zvol-pvc-recording-rules", storageZvolPvcRecordingRules());
+    new HardwareAlerts(this, "host-hardware-alerts");
     new StorageAlerts(this, "storage-appliance-alerts");
   }
 }
@@ -116,6 +119,7 @@ function dashboards(): DashboardSpec[] {
     kuraSuiteDashboard(),
     storageApplianceDashboard(),
     fleetDashboard(),
+    ...hardwareHosts.map(hardwareDashboard),
     dashboard("k2-dns", "Networking", "K2 / DNS", [
       stat(1, "DNS queries / sec", "sum(rate(blocky_query_total[$__rate_interval]))", 0, 0, "ops"),
       stat(2, "DNS errors / sec", "sum(rate(blocky_error_total[$__rate_interval]))", 6, 0, "ops"),
@@ -295,6 +299,105 @@ function fleetDashboard(): DashboardSpec {
     folder: "Infrastructure",
     definition: JSON.parse(readFileSync(new URL("./fleet.json", import.meta.url), "utf8")) as Record<string, unknown>,
   };
+}
+
+function hardwareDashboard(host: HardwareHost): DashboardSpec {
+  const target = `job="host-hardware",instance="${host.name}"`;
+  const nic = `${target},device="${host.uplink}"`;
+  const age = `time() - k2_hardware_last_success_seconds{${target}}`;
+  const fresh = (source: string) =>
+    ` and on(instance) (time() - k2_hardware_last_success_seconds{${target},source="${source}"} < 180)`;
+  const ipmi = fresh("ipmi");
+  const aer = fresh("aer");
+  const board = dashboard(`k2-hardware-${host.name}`, "Infrastructure", `K2 / Hardware / ${host.name}`, [
+    stat(1, "Exporter up", `up{${target}}`, 0, 0),
+    stat(2, "Oldest collection", `max(${age})`, 6, 0, "s"),
+    stat(3, `${host.uplink} link up`, `node_network_up{${nic}}`, 12, 0),
+    stat(
+      4,
+      "BadDLLP · uplink root · 24h",
+      `increase(k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}[24h])${aer}`,
+      18,
+      0,
+    ),
+    timeSeries(
+      5,
+      "BMC temperatures",
+      [{ expr: `k2_hardware_temperature_celsius{${target}}${ipmi}`, legendFormat: "{{sensor}}" }],
+      0,
+      4,
+      "celsius",
+    ),
+    timeSeries(
+      6,
+      "Fans",
+      [{ expr: `k2_hardware_fan_rpm{${target}}${ipmi}`, legendFormat: "{{sensor}}" }],
+      0,
+      12,
+      "rpm",
+    ),
+    timeSeries(
+      7,
+      "Hardware sensors",
+      [{ expr: `node_hwmon_temp_celsius{${target}}`, legendFormat: "{{chip}} · {{sensor}}" }],
+      0,
+      20,
+      "celsius",
+    ),
+    timeSeries(
+      8,
+      "PCIe errors · 5 min increase",
+      [
+        {
+          expr: `sum by (instance, error_class) (increase(k2_hardware_aer_errors_total{${target}}[5m]))${aer}`,
+          legendFormat: "{{error_class}}",
+        },
+        {
+          expr: `increase(k2_hardware_bad_dllp_total{${target},bdf="${host.rootPort}"}[5m])${aer}`,
+          legendFormat: "BadDLLP · {{bdf}}",
+        },
+      ],
+      0,
+      28,
+    ),
+    timeSeries(
+      9,
+      `${host.uplink} traffic`,
+      [
+        { expr: `rate(node_network_receive_bytes_total{${nic}}[$__rate_interval]) * 8`, legendFormat: "RX" },
+        { expr: `rate(node_network_transmit_bytes_total{${nic}}[$__rate_interval]) * 8`, legendFormat: "TX" },
+      ],
+      0,
+      36,
+      "bps",
+    ),
+    timeSeries(
+      10,
+      "CPU busy",
+      [
+        {
+          expr: `100 * (1 - avg(rate(node_cpu_seconds_total{${target},mode="idle"}[$__rate_interval])))`,
+          legendFormat: "CPU",
+        },
+      ],
+      0,
+      44,
+      "percent",
+    ),
+    timeSeries(
+      11,
+      `${host.uplink} receive drops and errors · 5 min increase`,
+      [
+        { expr: `increase(node_network_receive_drop_total{${nic}}[5m])`, legendFormat: "Dropped" },
+        { expr: `increase(node_network_receive_errs_total{${nic}}[5m])`, legendFormat: "Errors" },
+      ],
+      0,
+      52,
+    ),
+  ]);
+  board.definition.time = { from: "now-24h", to: "now" };
+  board.definition.graphTooltip = 1;
+  return board;
 }
 
 function storageApplianceDashboard(): DashboardSpec {
