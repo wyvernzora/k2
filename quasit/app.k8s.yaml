@@ -216,6 +216,74 @@ specs:
           - matchLabels:
               k8s:io.kubernetes.pod.namespace: quasit
 ---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: quasit
+    k2.wyvernzora.io/component: network-policy
+  name: pomerium-quasit-api
+specs:
+  - description: pomerium to quasit
+    egress:
+      - toEndpoints:
+          - matchLabels:
+              app.kubernetes.io/name: quasit
+              k8s:io.kubernetes.pod.namespace: quasit
+        toPorts:
+          - ports:
+              - port: "8081"
+                protocol: TCP
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/component: proxy
+        app.kubernetes.io/name: pomerium
+        k8s:io.kubernetes.pod.namespace: pomerium
+  - description: pomerium to quasit
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/name: quasit
+        k8s:io.kubernetes.pod.namespace: quasit
+    ingress:
+      - fromEndpoints:
+          - matchLabels:
+              app.kubernetes.io/component: proxy
+              app.kubernetes.io/name: pomerium
+              k8s:io.kubernetes.pod.namespace: pomerium
+        toPorts:
+          - ports:
+              - port: "8081"
+                protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    k2.wyvernzora.io/app: quasit
+    k2.wyvernzora.io/component: network-policy
+  name: quasit-jwks
+specs:
+  - egress:
+      - toCIDR:
+          - 10.10.13.1/32
+        toPorts:
+          - ports:
+              - port: "443"
+                protocol: TCP
+      - toEndpoints:
+          - matchLabels:
+              app.kubernetes.io/component: proxy
+              app.kubernetes.io/name: pomerium
+              k8s:io.kubernetes.pod.namespace: pomerium
+        toPorts:
+          - ports:
+              - port: "8443"
+                protocol: TCP
+    endpointSelector:
+      matchLabels:
+        app.kubernetes.io/name: quasit
+        k8s:io.kubernetes.pod.namespace: quasit
+---
 apiVersion: cnpg.wyvernzora.io/v1alpha1
 kind: DatabaseClaim
 metadata:
@@ -301,6 +369,12 @@ spec:
                   name: quasit-keys
             - name: NODE_OPTIONS
               value: --max-http-header-size=65536
+            - name: QUASIT_JWT_JWKS_URL
+              value: https://quasit.wyvernzora.io/.well-known/pomerium/jwks.json
+            - name: QUASIT_JWT_ISSUER
+              value: quasit.wyvernzora.io
+            - name: QUASIT_JWT_AUDIENCE
+              value: quasit.wyvernzora.io
           image: ghcr.io/wyvernzora/quasit:2a4cb75e7db30061eaf6c950cc9c1e399b1e4a49@sha256:1bf71308f8f4f732ae65e9f3b9003b2a72317876525a863ae0eef69ede02cfa3
           imagePullPolicy: Always
           livenessProbe:
@@ -427,3 +501,54 @@ spec:
       storage: 1Gi
   storageClassName: k2-iscsi
   volumeMode: Filesystem
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    k2.wyvernzora.io/app: quasit
+    k2.wyvernzora.io/component: server
+  name: quasit
+  namespace: quasit
+spec:
+  externalIPs: []
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081
+  selector:
+    app.kubernetes.io/name: quasit
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    ingress.pomerium.io/pass_identity_headers: "true"
+    ingress.pomerium.io/policy: |
+      - allow:
+          and:
+            - user:
+                is: 87aa04d8-e1ee-4345-ac34-7e7a29fd05fe
+    ingress.pomerium.io/preserve_host_header: "true"
+  labels:
+    k2.wyvernzora.io/app: quasit
+    k2.wyvernzora.io/component: server
+  name: ingress
+  namespace: quasit
+spec:
+  ingressClassName: pomerium
+  rules:
+    - host: quasit.wyvernzora.io
+      http:
+        paths:
+          - backend:
+              service:
+                name: quasit
+                port:
+                  name: http
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - quasit.wyvernzora.io
