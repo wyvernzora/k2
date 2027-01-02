@@ -17,6 +17,7 @@ export interface K8sGatewayValuesProps {
 export function k8sGatewayValues(props: K8sGatewayValuesProps): HelmProps["values"] {
   const scheduling = Scheduling.profile(prefer(workers()));
   return {
+    image: { repository: "codefloe.com/k8s-gateway/k8s_gateway" },
     replicaCount: 2,
     priorityClassName: "system-cluster-critical",
     tolerations: scheduling.tolerations,
