@@ -1590,7 +1590,7 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   annotations:
-    cnpg.wyvernzora.io/allowed-claim-namespaces: paperless,pocket-id,pomerium,n8n,forgejo,kura,litellm
+    cnpg.wyvernzora.io/allowed-claim-namespaces: paperless,pocket-id,pomerium,n8n,forgejo,kura,litellm,quasit
   labels:
     k2.wyvernzora.io/app: postgresql
     k2.wyvernzora.io/component: nexus-cluster
