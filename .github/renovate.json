@@ -183,7 +183,8 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": [
         "ghcr.io/wyvernzora/dmhy-mcp",
-        "ghcr.io/wyvernzora/qbittorrent-mcp"
+        "ghcr.io/wyvernzora/qbittorrent-mcp",
+        "ghcr.io/wyvernzora/quasit"
       ],
       "enabled": false
     },
