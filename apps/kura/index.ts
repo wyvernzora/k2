@@ -4,6 +4,7 @@ import { endpoint, tcp, type BackendTarget, type PolicyEndpoint } from "../ciliu
 
 import { Kura } from "./components/kura/index.js";
 import { NetworkPolicy } from "./components/network-policy.js";
+import { ProbeCheck } from "./components/probe-check/index.js";
 import { ReleaseIndexer } from "./components/release-indexer/index.js";
 import {
   KURA_GATEWAY_HTTP_PORT,
@@ -65,4 +66,5 @@ export const createAppResources: AppResourceFunc = app => {
   new Kura(app, "kura");
   new ReleaseIndexer(app, "release-indexer");
   new NetworkPolicy(app, "network-policy");
+  new ProbeCheck(app, "probe-check");
 };
